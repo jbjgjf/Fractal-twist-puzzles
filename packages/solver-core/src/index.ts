@@ -43,5 +43,9 @@ export { level2BlockRestorationAlgorithm } from './algorithms/level2BlockRestora
 export { level3BlockRestorationAlgorithm, level4BlockRestorationAlgorithm } from './algorithms/higherBlockRestorationSolver';
 
 export { level3InnerSquareCertifiedAlgorithm, level4InnerSquareCertifiedAlgorithm } from './algorithms/innerSquareCertifiedSolver';
+export { level5InnerSquareCertifiedAlgorithm, prepareLevel5 } from './algorithms/innerSquareLevel5Solver';
+export type { Level5Context } from './algorithms/innerSquareLevel5Solver';
+export { createGeoPuzzleModel, isGeoPuzzleState } from './model/geoPuzzleModel';
+export type { GeoPuzzleState } from './model/geoPuzzleModel';
 
 export { shareCommutatorSetup } from './algorithms/mengerSharedCorrection';

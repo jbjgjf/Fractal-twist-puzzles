@@ -3,7 +3,10 @@ import type { MoveSystem } from '@menger/engine';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { loadMoveSystemData } from '@menger/engine';
 import { createMengerPuzzleModel } from '../model/mengerPuzzleModel';
+import { prepareLevel5 } from '../algorithms/innerSquareLevel5Solver';
+import type { PuzzleModel } from '../model/puzzleModel';
 import { getAlgorithm, listAlgorithms } from '../algorithm/registry';
 import { runBenchmark } from '../benchmark/runner';
 import '../algorithms/register';
@@ -28,6 +31,8 @@ const usage = `Usage: bench [options]
   --length=<n>          Moves per scramble (default: 20)
   --out=<path>          Exact output file path
   --out-dir=<path>      Output directory (default: <repoRoot>/research/results)
+  --engine-model        Level 5 only: scramble the full engine state (needs ~6 GB of heap)
+                        instead of the compact typed-array model the Lab uses
 
 Available algorithms: ${listAlgorithms().map((algorithm) => algorithm.id).join(', ') || '(none registered)'}
 `;
@@ -86,7 +91,12 @@ const main = async () => {
   }
 
   if (!(algorithm.moveSystemsSupported ?? ['standard']).includes(args.moveSystem)) throw new Error('Algorithm does not support the selected move system. Use --move-system=standard for historical solvers.');
-  const model = createMengerPuzzleModel(args.moveSystem);
+  await loadMoveSystemData(args.moveSystem, args.level);
+  // Level 5 runs on the compact typed-array model by default (the Lab's model),
+  // so CLI and Lab scramble the same seeded inputs.
+  const compact = args.level === 5 && args.moveSystem === 'inner-square' && !process.argv.includes('--engine-model');
+  const level5 = args.level === 5 && args.moveSystem === 'inner-square' ? await prepareLevel5((m) => console.error(m)) : undefined;
+  const model: PuzzleModel<any, any> = compact ? level5!.model : createMengerPuzzleModel(args.moveSystem);
   const result = await runBenchmark(model, algorithm, {
     level: args.level,
     scrambleSeeds: args.seeds,

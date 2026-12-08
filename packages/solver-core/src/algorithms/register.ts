@@ -33,3 +33,6 @@ registerAlgorithm(level4BlockRestorationAlgorithm);
 import { level3InnerSquareCertifiedAlgorithm, level4InnerSquareCertifiedAlgorithm } from './innerSquareCertifiedSolver';
 registerAlgorithm(level3InnerSquareCertifiedAlgorithm);
 registerAlgorithm(level4InnerSquareCertifiedAlgorithm);
+
+import { level5InnerSquareCertifiedAlgorithm } from './innerSquareLevel5Solver';
+registerAlgorithm(level5InnerSquareCertifiedAlgorithm);

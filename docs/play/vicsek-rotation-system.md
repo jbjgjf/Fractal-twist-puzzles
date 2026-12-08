@@ -89,6 +89,9 @@ The grammar mirrors the Menger cube (see [`interaction-architecture.md`](../arch
   - Tap a cube face to select the smallest target through that cube, in the layer perpendicular to the face. Tap the same face again to cycle to larger targets.
   - Drags orbit the camera and do not select.
 - **Mobile:**
+
+  <img src="vicsek-L2-mobile.png" alt="Level 2 on a phone after a +90° turn of a four-cube ring in layer Z+1" width="300">
+
   - A bottom panel holds the axis buttons, the layer stepper, the target stepper with −/+ size, and large −90° / 180° / +90° buttons. Every touch target is at least 44 px.
   - Level, view, undo/redo, scramble and reset are in the settings menu.
 - **Deep link:** `?level=2` or `?level=3` opens that level.

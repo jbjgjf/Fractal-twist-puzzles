@@ -33,7 +33,10 @@
     "audit:inner-square": "node --import tsx research/inner-square-expanded/enumerate.ts 2 && node --import tsx research/inner-square-expanded/enumerate.ts 3 && node --import tsx research/inner-square-expanded/enumerate.ts 4 && node --import tsx research/inner-square-expanded/export-catalog.ts 4",
     "prove:inner-square": "node --import tsx research/inner-square-expanded/certify.ts 3 && node --import tsx research/inner-square-expanded/independent-image.ts 3 && node --import tsx research/inner-square-expanded/certify.ts 4 && node --import tsx research/inner-square-expanded/independent-image.ts 4",
     "bench:inner-square": "node --import tsx research/inner-square-expanded/benchmark.ts",
-    "verify:inner-square": "node --import tsx research/inner-square-expanded/verify-results.ts"
+    "verify:inner-square": "node --import tsx research/inner-square-expanded/verify-results.ts",
+    "audit:inner-square:l5": "node --import tsx research/inner-square-expanded/level5/validate-radial.ts 4 && node --import tsx research/inner-square-expanded/level5/enumerate-l5.ts && node --max-old-space-size=12000 --import tsx research/inner-square-expanded/level5/export-radial-catalog.ts",
+    "prove:inner-square:l5": "node --max-old-space-size=16000 --import tsx research/inner-square-expanded/level5/geo-group-audit.ts && node --max-old-space-size=24000 --import tsx research/inner-square-expanded/level5/signature-l5.ts && node --max-old-space-size=24000 --import tsx research/inner-square-expanded/level5/certify-l5.ts",
+    "verify:inner-square:l5": "node --max-old-space-size=24000 --import tsx research/inner-square-expanded/level5/engine-agreement-l5.ts && node --max-old-space-size=16000 --import tsx research/inner-square-expanded/level5/reduction-l4-check.ts && node --max-old-space-size=24000 --import tsx research/inner-square-expanded/level5/solve-l5.ts 1 20"
   },
   "devDependencies": {
     "@types/node": "^25.8.0",

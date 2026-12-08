@@ -62,7 +62,7 @@ in the target-turn metric. A general-level legal-move formula also gives
 
 Lab and the benchmark CLI default to the expanded system containing slice,
 recursive extension, and every legal single-plane square-envelope subset rotation
-at Levels 2–4. The geometry scope and exact certificates are described in the
+at Levels 2–5. The geometry scope and exact certificates are described in the
 [expanded proof](docs/proofs/inner-square-completeness.md).
 
 ```bash
@@ -78,6 +78,22 @@ Expanded Level4 has 1,294 position orbits, a 403,271-digit exact group order,
 and a counting lower bound of 81,274 target turns. This is a lower bound, not an
 optimal solver result. See the [study record](docs/research/inner-square-study.md)
 for the comparison protocol and open questions.
+
+### Level 5
+
+Level 5 (3,200,000 cells, 2,000,169 legal atomic moves) has its own exhaustive
+catalog, certificate and complete solver, `level5-inner-square-certified`:
+
+```bash
+npm run audit:inner-square:l5    # radial catalog (reproduces the Level 2–4 CCD audits first)
+npm run prove:inner-square:l5    # group audit, signature image, tools, stabilizer chains, exact |G|
+npm run verify:inner-square:l5   # engine agreement, Level 4 cross-check, one Level 5 solve
+npm run bench -- --level=5 --seeds=1 --length=20
+```
+
+It runs in the Lab on **Moves vs. compute** (inner-square, Level 5) on a compact
+typed-array model. See the [Level 5 proof](docs/proofs/inner-square-level5.md)
+and [solver description](docs/algorithms/level5-inner-square-certified-solver.md).
 
 ## Repository layout
 

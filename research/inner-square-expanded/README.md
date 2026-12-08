@@ -46,3 +46,22 @@ npm run bench:inner-square -- 4 0 104 certified direct
 A complete Level4 trial may take tens of minutes because all emitted atoms are independently replayed and the D output is checked again. Source/version and input hashes are stored. Do not use total elapsed time of concurrent jobs as a speed comparison.
 
 `out/bench-*seed1..20.json` are development artifacts, including older implementation hashes. They are retained for traceability and are not pooled into primary tables. The primary report explicitly lists pending/failed seeds; do not drop them. Exact group-order decimal integers are in `group-order-L3.txt` and `group-order-L4.txt` and have hashes in the certificates.
+
+## Level 5
+
+Scripts are in `level5/`; outputs are in `out/L5/` and `out/certificate-L5.json`. The certificate is described in `docs/proofs/inner-square-level5.md`.
+
+```sh
+node --import tsx research/inner-square-expanded/level5/validate-radial.ts 4      # radial lemma = Level 2-4 CCD audit
+node --import tsx research/inner-square-expanded/level5/enumerate-l5.ts           # 32 Level 5 profiles (~100 s)
+node --max-old-space-size=12000 --import tsx research/inner-square-expanded/level5/export-radial-catalog.ts
+node --max-old-space-size=24000 --import tsx research/inner-square-expanded/level5/census-l5.ts
+# discovery only (budgets); shards can run in parallel, then merge
+node --max-old-space-size=8000 --import tsx research/inner-square-expanded/level5/find-tools-l5.ts --shard=0/6
+node --import tsx research/inner-square-expanded/level5/merge-tools-l5.ts
+node --max-old-space-size=24000 --import tsx research/inner-square-expanded/level5/certify-l5.ts
+node --max-old-space-size=24000 --import tsx research/inner-square-expanded/level5/solve-l5.ts 1 20
+node --max-old-space-size=24000 --import tsx research/inner-square-expanded/level5/solve-l5.ts 1 direct
+```
+
+`out/L5/cache/` holds a binary copy of the typed-array group keyed by the catalog and builder hashes. It is not committed and is rebuilt automatically.

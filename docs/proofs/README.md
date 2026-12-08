@@ -7,6 +7,7 @@ Formal completeness proofs in LaTeX and Markdown.
 | [`level2-completeness.tex`](level2-completeness.tex) | Characterization of reachable states at Level 2 and completeness of the `level2-certified` solver for both the standard system (468 atomic moves) and the expanded system (522 atomic moves) | Proven |
 | [`level3-completeness.tex`](level3-completeness.tex) | Characterization of reachable states at Level 3 (group order, twist-sum and flip-parity invariants) and constructive solvability of `level3-slice-reduction` | Proven (standard system; orientation and position lemmas revised on 2026-10-10) |
 | [`inner-square-completeness.md`](inner-square-completeness.md) | Exhaustive candidate audit, shared signature, complete solver, group orders, restoration lower bounds, and conditional general-$n$ theorem for Level 3/4 with inner-square rotations | Computational + constructive proof (expanded system) |
+| [`inner-square-level5.md`](inner-square-level5.md) | Radial-interval lemma and exhaustive Level 5 catalog, stabilizer-chain transport, exponent-row signature image, Level 5 certificate and complete solver | Computational + constructive proof (expanded system, Level 5) |
 | [`preamble.tex`](preamble.tex) | Shared LaTeX preamble | — |
 | [`level4-completeness.md`](level4-completeness.md) | Independent alternating groups, exact group order, complete solver, upper and lower bounds on God's number at Level 4, and legal move counts and diameter lower bounds for general $n$ | Computational + constructive proof (standard system) |
 | [`block-restoration.md`](block-restoration.md) | General-$n$ block detection, subgroup structure, conditional reduction, and restoration distance lower bounds for Level 3/4 | Analytic proof + integer computation building on existing position-group proofs |
@@ -35,7 +36,7 @@ latexmk -pdf level3-completeness.tex
 | Level 4 | `npm run test:l4` | High cell indices, solution replay in the canonical engine, two-point orientation correction, and rejection of unreachable states |
 | Level 4 | `npm run verify:l4:synthetic` | History-free synthesis and solving of invariant-compatible states perturbing all 3,050 orbits |
 
-To re-verify the expanded system including inner-square rotations, run `npm run audit:inner-square`, `npm run prove:inner-square`, and `npm run test:inner-square`. The legacy scripts `prove:l3` / `prove:l4` verify the standard system.
+To re-verify the expanded system including inner-square rotations, run `npm run audit:inner-square`, `npm run prove:inner-square`, and `npm run test:inner-square`; for Level 5, `npm run audit:inner-square:l5`, `npm run prove:inner-square:l5`, and `npm run verify:inner-square:l5`. The legacy scripts `prove:l3` / `prove:l4` verify the standard system.
 
 ## Adding New Proofs
 

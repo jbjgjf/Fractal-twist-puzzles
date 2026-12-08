@@ -16,6 +16,26 @@
   ],
   "rewrites": [
     {
+      "source": "/menger",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/menger/keyboard",
+      "destination": "/keyboard.html"
+    },
+    {
+      "source": "/menger/lab",
+      "destination": "/lab/index.html"
+    },
+    {
+      "source": "/menger/lab/:path*",
+      "destination": "/lab/index.html"
+    },
+    {
+      "source": "/vicsek",
+      "destination": "/index.html"
+    },
+    {
       "source": "/lab",
       "destination": "/lab/index.html"
     },

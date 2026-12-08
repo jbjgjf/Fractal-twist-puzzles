@@ -483,6 +483,7 @@ export default function PlayApp() {
         <h1 id="game-title" className="text-[15px] font-semibold tracking-tight text-slate-100">
           Menger Twist Cube
         </h1>
+        <a href="/" className="pointer-events-auto mt-1 block text-xs text-cyan-300">All puzzles</a>
       </header>
 
       <div className="absolute right-3 top-3 z-10 sm:right-5 sm:top-4">
@@ -537,8 +538,9 @@ export default function PlayApp() {
             <h2 className="text-sm font-semibold text-slate-200">Explore</h2>
             <ul className="mt-4 space-y-3 text-sm">
               <li><a className="text-cyan-300 hover:text-cyan-200" href="#game-title">Play the 3D puzzle</a></li>
-              <li><a className="text-cyan-300 hover:text-cyan-200" href="/keyboard">Read the keyboard guide</a></li>
-              <li><a className="text-cyan-300 hover:text-cyan-200" href="/lab">Open the solver algorithm lab</a></li>
+              <li><a className="text-cyan-300 hover:text-cyan-200" href="/menger/keyboard">Read the keyboard guide</a></li>
+              <li><a className="text-cyan-300 hover:text-cyan-200" href="/menger/lab">Open the solver algorithm lab</a></li>
+              <li><a className="text-cyan-300 hover:text-cyan-200" href="/vicsek">Explore the Vicsek fractal</a></li>
               <li><a className="text-cyan-300 hover:text-cyan-200" href="/octahedron">Try the octahedron puzzle</a></li>
             </ul>
             <p className="mt-5 text-xs leading-5 text-slate-400">
@@ -578,7 +580,7 @@ export default function PlayApp() {
             </div>
             <div>
               <h3 className="font-semibold text-slate-100">Can the puzzle be solved automatically?</h3>
-              <p className="mt-2 text-sm leading-6 text-slate-300">The separate <a className="text-cyan-300 hover:text-cyan-200" href="/lab">Solver Lab</a> runs registered algorithms, replays their moves in 3D, and compares seeded benchmark results.</p>
+              <p className="mt-2 text-sm leading-6 text-slate-300">The separate <a className="text-cyan-300 hover:text-cyan-200" href="/menger/lab">Solver Lab</a> runs registered algorithms, replays their moves in 3D, and compares seeded benchmark results.</p>
             </div>
           </div>
         </section>

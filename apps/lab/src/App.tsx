@@ -20,7 +20,7 @@ import { useIsDesktop } from './useIsDesktop';
 import ResultsTable from './components/ResultsTable';
 import { useSolvePlayback } from './playback/useSolvePlayback';
 import { benchmarkInWorker, scrambleInWorker, solveInWorker } from './runSolverWorker';
-import { buttonClass, isCompleteFor, moveSystemLabels, numberInputClass, referenceAlgorithmFor } from './solverCatalog';
+import { buttonClass, compareOnlyLevels, isCompleteFor, moveSystemLabels, numberInputClass, referenceAlgorithmFor } from './solverCatalog';
 
 const maxMaterializedPlaybackMoves = 10_000;
 
@@ -44,7 +44,8 @@ export default function App() {
   // Generator-subset and budgeted-search solvers stay available to the CLI.
   const algorithms = useMemo(() => listAlgorithms().filter((candidate) => (candidate.completeIn?.length ?? 0) > 0), []);
   const solverLevels = useMemo(
-    () => [...new Set(algorithms.flatMap((algorithm) => [...algorithm.levelsSupported]))].sort((a, b) => a - b),
+    () => [...new Set(algorithms.flatMap((algorithm) => [...algorithm.levelsSupported]))]
+      .filter((candidate) => !compareOnlyLevels.includes(candidate)).sort((a, b) => a - b),
     [algorithms],
   );
 
@@ -415,6 +416,7 @@ export default function App() {
               Includes slice, extension and all audited single-plane square-subset rotations.
               The reference solver for this level is {referenceAlgorithmFor(moveSystem, effectiveLevel)}.
               Historical-system results use a different move alphabet and must be compared separately.
+              Level 5 (3.2M cells) runs only on the Moves vs. compute page.
             </p>
           )}
           {algorithm && (

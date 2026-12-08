@@ -2,12 +2,15 @@ import { Quaternion } from 'three';
 import {
   getAlgorithm,
   createMengerPuzzleModel,
+  emitSolverDebug,
   onSolverDebug,
+  prepareLevel5,
   runBenchmark,
   createSeededRng,
   scrambleState,
+  type PuzzleModel,
 } from '@menger/solver-core';
-import type { Cubie, MoveSystem } from '@menger/engine';
+import { loadMoveSystemData, type Cubie, type MoveSystem } from '@menger/engine';
 import type { CompareSpec, SolverWorkerRequest, SolverWorkerResponse } from './solverWorkerProtocol';
 
 const send = (message: SolverWorkerResponse): void => self.postMessage(message);
@@ -38,13 +41,26 @@ const supportedAlgorithm = (algorithmId: string, moveSystem: MoveSystem) => {
 };
 
 /**
+ * Level 5 inner-square runs on the compact typed-array model: the engine's
+ * Cubie state alone needs ~3.4 GB of heap at 3.2M cells. Its move semantics
+ * are the engine's (audited in research/inner-square-expanded/level5).
+ */
+const modelFor = async (moveSystem: MoveSystem, level: number): Promise<PuzzleModel<any, any>> => {
+  await loadMoveSystemData(moveSystem, level);
+  if (moveSystem === 'inner-square' && level === 5) {
+    return (await prepareLevel5((message) => emitSolverDebug('level5', message))).model;
+  }
+  return createMengerPuzzleModel(moveSystem);
+};
+
+/**
  * Every solver solves the same scrambles, one seed at a time. Each solver
  * first solves the solved cube once, untimed, so one-time library builds and
  * caches are not charged to whichever solver happens to run first. The solver
  * order rotates per seed for the same reason.
  */
 const runComparison = async (moveSystem: MoveSystem, spec: CompareSpec): Promise<void> => {
-  const model = createMengerPuzzleModel(moveSystem);
+  const model = await modelFor(moveSystem, spec.level);
   const algorithms = spec.algorithmIds.map((id) => supportedAlgorithm(id, moveSystem));
   const reference = supportedAlgorithm(spec.scrambleAlgorithmId, moveSystem);
   const solved = model.createState(spec.level);

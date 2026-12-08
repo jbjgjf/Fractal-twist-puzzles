@@ -27,6 +27,8 @@ export default function ComparePage() {
   const [compareRuns, setCompareRuns] = useState<CompareRun[]>([]);
   const [isComparing, setIsComparing] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  // Latest solver debug line: Level 5 builds its group and solves for minutes.
+  const [progress, setProgress] = useState<string | null>(null);
   const comparisonRef = useRef<RunningComparison | null>(null);
   const isDesktop = useIsDesktop();
   const levels = levelsFor(moveSystem);
@@ -50,7 +52,8 @@ export default function ComparePage() {
     setCompareSpec({ ...spec, moveSystem });
     setCompareRuns([]);
     setIsComparing(true);
-    const running = compareInWorker(spec, moveSystem, (run) => setCompareRuns((previous) => [...previous, run]));
+    setProgress(null);
+    const running = compareInWorker(spec, moveSystem, (run) => setCompareRuns((previous) => [...previous, run]), setProgress);
     comparisonRef.current = running;
     try {
       await running.done;
@@ -85,7 +88,12 @@ export default function ComparePage() {
           <label className="text-xs text-slate-400">
             Level
             <select className={numberInputClass} value={effectiveLevel} disabled={isComparing}
-              onChange={(event) => setLevel(Number(event.target.value))}>
+              onChange={(event) => {
+                const next = Number(event.target.value);
+                setLevel(next);
+                // A 20-move Level 5 scramble displaces ~150k cells and needs millions of moves per solve.
+                if (next === 5) { setScrambleLength((length) => Math.min(length, 3)); setCompareSeedCount(1); }
+              }}>
               {levels.map((candidate) => <option key={candidate} value={candidate}>{candidate}</option>)}
             </select>
           </label>
@@ -95,7 +103,7 @@ export default function ComparePage() {
               onChange={(event) => setScrambleLength(Math.max(0, Math.trunc(Number(event.target.value))))} />
           </label>
         </section>
-        {blockedOnThisDevice && <p className="text-sm text-slate-400">Level 3 and 4 comparisons run on desktop devices.</p>}
+        {blockedOnThisDevice && <p className="text-sm text-slate-400">Level 3 and higher comparisons run on desktop devices.</p>}
         {error && <p role="alert" className="rounded border border-rose-500/60 bg-rose-950/40 px-3 py-2 text-sm text-rose-200">{error}</p>}
         <section className="rounded-lg border border-slate-700 bg-slate-900/60 p-3">
           <div className="flex flex-wrap items-end justify-between gap-3">
@@ -143,9 +151,13 @@ export default function ComparePage() {
             {compareSpec
               ? `Level ${compareSpec.level} · ${compareSpec.moveSystem} · scramble length ${compareSpec.length} · seeds 1–${compareSpec.seeds.length} · scrambles from the ${compareSpec.scrambleAlgorithmId} generator set · ${compareRuns.length}/${compareSpec.seeds.length * compareSpec.algorithmIds.length} runs${isComparing ? ' · running' : ''}`
               : `Will compare ${visibleAlgorithmIds.join(', ') || 'no solver'} on Level ${effectiveLevel}, scramble length ${scrambleLength}.`}
-            {effectiveLevel >= 4 && ' Level 4 solves take minutes each; start with one or two seeds.'}
+            {effectiveLevel === 4 && ' Level 4 solves take minutes each; start with one or two seeds.'}
+            {effectiveLevel === 5 && ' Level 5 (3.2M cells) first builds its move group, signature basis and certified tools in the worker; solves run on a compact typed-array model and take minutes each. Start with one seed and a short scramble.'}
             {visibleAlgorithms.length === 1 && ' Only one complete solver exists here, so the plot has a single series.'}
           </p>
+          {isComparing && progress && (
+            <p className="mt-1 truncate font-mono text-[11px] leading-5 text-cyan-300" data-testid="compare-progress">{progress}</p>
+          )}
           <div className="mt-3">
             <TradeoffChart
               algorithmIds={compareSpec?.algorithmIds ?? visibleAlgorithmIds}

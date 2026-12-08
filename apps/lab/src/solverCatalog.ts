@@ -16,6 +16,13 @@ export const referenceAlgorithmFor = (system: MoveSystem, level: number): string
   return system === 'inner-square' ? `level${level}-inner-square-certified` : `level${level}-slice-reduction`;
 };
 
+/**
+ * Levels whose engine state (Cubie objects for every cell) does not fit a
+ * browser tab: Level 5 has 3.2M cells. They run only on the comparison page,
+ * on the compact typed-array model inside the worker.
+ */
+export const compareOnlyLevels: readonly number[] = [5];
+
 export const isCompleteFor = (candidate: SolverAlgorithm, system: MoveSystem, level: number): boolean =>
   candidate.levelsSupported.includes(level) && (candidate.completeIn ?? []).includes(system);
 

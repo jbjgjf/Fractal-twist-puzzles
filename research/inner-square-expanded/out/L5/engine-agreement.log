@@ -1,0 +1,11 @@
+L5: 1089 frames (6620 ms)
+L5: 251385 frame and legal extension targets of 2324208 extension candidates (9086 ms)
+L5: 685443 targets including inner-square rings (16292 ms)
+14394 orbits (22172 ms)
+incidence (22821 ms)
+signatures 0/685443, 1 distinct (22827 ms)
+Z4 basis 1275 rows from 2053 distinct generator images (29944 ms)
+certified tool data resolved (30135 ms)
+engine state 50598 ms
+434058 ring targets agree 50836 ms
+80 sampled atoms agree cell for cell (59896 ms)

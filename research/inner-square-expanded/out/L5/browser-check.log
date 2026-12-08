@@ -1,0 +1,104 @@
+status before run: Will compare level5-inner-square-certified on Level 5, scramble length 2. Level 5 (3.2M cells) first builds its move group, signature basis and certified tools in the worker; solves run on a compact typed-array model and take minutes each. Start with one seed and a short scramble. Only one complete solver exists here, so the plot has a single series.
+desktop media query: true
+clicked: Compare 1 solver
+[console] [solver:level5] L5: 1089 frames (159 ms)
+[console] [solver:level5] L5: 251385 frame and legal extension targets of 2324208 extension candidates (1918 ms)
+[console] [solver:level5] L5: 685443 targets including inner-square rings (8173 ms)
+15 s · 0/1 runs · running Level 5 (3 · [level5] L5: 685443 targets including inner-square rings (8173 ms) · main heap 43 MB 
+[console] [solver:level5] 14394 orbits (15485 ms)
+[console] [solver:level5] incidence (16131 ms)
+[console] [solver:level5] signatures 0/685443, 1 distinct (16136 ms)
+[console] [solver:level5] Z4 basis 1275 rows from 2053 distinct generator images (23132 ms)
+[console] [solver:level5] certified tool data resolved (23410 ms)
+[console] [solver:level5-inner-square-certified] Normalized joint signatures in 0 atoms (25 ms)
+[console] [solver:level5-inner-square-certified] Positions complete: 0 placements, 0 atoms (53 ms)
+[console] [solver:level5-inner-square-certified] Orientations complete: 0 twists, 0 atoms (73 ms)
+[console] [solver:level5-inner-square-certified] Independent replay verified 0 selected-cell updates (94 ms)
+[console] [solver:level5-inner-square-certified] Normalized joint signatures in 5 atoms (46 ms)
+[console] [solver:level5-inner-square-certified] Placed orbit 4 (78576 sites), 1024 placements, 124819 atoms (1046 ms)
+30 s · 0/1 runs · running Level 5 (3 · [level5-inner-square-certified] Placed orbit 4 (78576 sites), 1024 placements, 124819 atoms (1046 ms) · main heap 41 MB 
+[console] [solver:level5-inner-square-certified] Placed orbit 109 (482592 sites), 6552 placements, 864522 atoms (8449 ms)
+[console] [solver:level5-inner-square-certified] Placed orbit 349 (25248 sites), 7184 placements, 901192 atoms (8784 ms)
+[console] [solver:level5-inner-square-certified] Placed orbit 350 (25248 sites), 7696 placements, 963669 atoms (9085 ms)
+[console] [solver:level5-inner-square-certified] Placed orbit 351 (25248 sites), 8216 placements, 997474 atoms (9353 ms)
+[console] [solver:level5-inner-square-certified] Placed orbit 352 (25248 sites), 8736 placements, 1031228 atoms (9621 ms)
+[console] [solver:level5-inner-square-certified] Placed orbit 353 (25248 sites), 9248 placements, 1092951 atoms (9916 ms)
+[console] [solver:level5-inner-square-certified] Placed orbit 354 (25248 sites), 9768 placements, 1126705 atoms (10187 ms)
+[console] [solver:level5-inner-square-certified] Placed orbit 432 (25248 sites), 10288 placements, 1160362 atoms (10466 ms)
+[console] [solver:level5-inner-square-certified] Placed orbit 433 (25248 sites), 10808 placements, 1194019 atoms (10750 ms)
+[console] [solver:level5-inner-square-certified] Placed orbit 4095 (458880 sites), 20472 placements, 1724005 atoms (20127 ms)
+[console] [solver:level5-inner-square-certified] Placed orbit 4097 (63168 sites), 21208 placements, 1779233 atoms (20709 ms)
+45 s · 0/1 runs · running Level 5 (3 · [level5-inner-square-certified] Placed orbit 4097 (63168 sites), 21208 placements, 1779233 atoms (20709 ms) · main heap 42 MB 
+[console] [solver:level5-inner-square-certified] Placed orbit 4308 (25248 sites), 22224 placements, 1829694 atoms (21322 ms)
+[console] [solver:level5-inner-square-certified] Placed orbit 4309 (25248 sites), 22744 placements, 1863499 atoms (21586 ms)
+[console] [solver:level5-inner-square-certified] Placed orbit 4310 (25248 sites), 23264 placements, 1897253 atoms (21852 ms)
+[console] [solver:level5-inner-square-certified] Placed orbit 4311 (25248 sites), 23784 placements, 1931007 atoms (22110 ms)
+[console] [solver:level5-inner-square-certified] Placed orbit 4363 (93984 sites), 25008 placements, 2002056 atoms (23244 ms)
+[console] [solver:level5-inner-square-certified] Placed orbit 4532 (63168 sites), 25712 placements, 2049940 atoms (23830 ms)
+[console] [solver:level5-inner-square-certified] Placed orbit 6501 (15168 sites), 29312 placements, 2168874 atoms (26277 ms)
+[console] [solver:level5-inner-square-certified] Placed orbit 6502 (15168 sites), 29568 placements, 2181913 atoms (26419 ms)
+[console] [solver:level5-inner-square-certified] Placed orbit 6503 (15168 sites), 29824 placements, 2195334 atoms (26561 ms)
+[console] [solver:level5-inner-square-certified] Placed orbit 6517 (15168 sites), 30368 placements, 2220936 atoms (26866 ms)
+[console] [solver:level5-inner-square-certified] Placed orbit 6565 (15168 sites), 30720 placements, 2238359 atoms (27084 ms)
+[console] [solver:level5-inner-square-certified] Placed orbit 6594 (15168 sites), 31072 placements, 2255739 atoms (27289 ms)
+[console] [solver:level5-inner-square-certified] Placed orbit 6595 (15168 sites), 31328 placements, 2268778 atoms (27429 ms)
+[console] [solver:level5-inner-square-certified] Placed orbit 6596 (15168 sites), 31584 placements, 2282199 atoms (27575 ms)
+[console] [solver:level5-inner-square-certified] Placed orbit 6610 (15168 sites), 32128 placements, 2307801 atoms (27886 ms)
+[console] [solver:level5-inner-square-certified] Positions complete: 40900 placements, 2583929 atoms (32511 ms)
+[console] [solver:level5-inner-square-certified] Orientations complete: 46 twists, 2594013 atoms (33585 ms)
+60 s · 0/1 runs · running Level 5 (3 · [level5-inner-square-certified] Orientations complete: 46 twists, 2594013 atoms (33585 ms) · main heap 42 MB 
+75 s · 0/1 runs · running Level 5 (3 · [level5-inner-square-certified] Orientations complete: 46 twists, 2594013 atoms (33585 ms) · main heap 42 MB 
+[console] [solver:level5-inner-square-certified] Raw replay 1000000/2594013 atoms (56410 ms)
+90 s · 0/1 runs · running Level 5 (3 · [level5-inner-square-certified] Raw replay 1000000/2594013 atoms (56410 ms) · main heap 42 MB 
+105 s · 0/1 runs · running Level 5 (3 · [level5-inner-square-certified] Raw replay 1000000/2594013 atoms (56410 ms) · main heap 42 MB 
+120 s · 0/1 runs · running Level 5 (3 · [level5-inner-square-certified] Raw replay 1000000/2594013 atoms (56410 ms) · main heap 42 MB 
+135 s · 0/1 runs · running Level 5 (3 · [level5-inner-square-certified] Raw replay 1000000/2594013 atoms (56410 ms) · main heap 42 MB 
+[console] [solver:level5-inner-square-certified] Raw replay 2000000/2594013 atoms (111762 ms)
+150 s · 0/1 runs · running Level 5 (3 · [level5-inner-square-certified] Raw replay 2000000/2594013 atoms (111762 ms) · main heap 42 MB 
+165 s · 0/1 runs · running Level 5 (3 · [level5-inner-square-certified] Raw replay 2000000/2594013 atoms (111762 ms) · main heap 42 MB 
+180 s · 0/1 runs · running Level 5 (3 · [level5-inner-square-certified] Raw replay 2000000/2594013 atoms (111762 ms) · main heap 42 MB 
+195 s · 0/1 runs · running Level 5 (3 · [level5-inner-square-certified] Raw replay 2000000/2594013 atoms (111762 ms) · main heap 42 MB 
+[console] [solver:level5-inner-square-certified] Independent replay verified 9879256493 selected-cell updates (178447 ms)
+210 s · 1/1 runs Level 5 (3 ·  · main heap 42 MB 
+MENGER CUBE · ALGORITHM LAB
+
+Moves vs. compute
+
+Compare solution length and computation time on shared scrambles.
+
+Back to Algorithm Lab
+Move system
+Historical system (without inner rotations)
+Inner square rotations (primary system)
+Level
+1
+2
+3
+4
+5
+Scramble length
+Comparison results
+
+Every complete solver for this level and move system solves the same seeded scrambles. A solver is on the Pareto front when no other solver is at least as fast and as short, and strictly better in one of the two. Times are measured on this device in a single worker after one untimed warm-up solve per solver.
+
+Seeds
+Compare 1 solver
+
+Level 5 · inner-square · scramble length 2 · seeds 1–1 · scrambles from the level5-inner-square-certified generator set · 1/1 runs Level 5 (3.2M cells) first builds its move group, signature basis and certified tools in the worker; solves run on a compact typed-array model and take minutes each. Start with one seed and a short scramble. Only one complete solver exists here, so the plot has a single series.
+
+2.57M
+2.58M
+2.59M
+2.6M
+2.61M
+140 s
+160 s
+180 s
+200 s
+220 s
+240 s
+Wall time per solve (log scale) — lower is cheaper
+Solution length (moves) — lower is shorter
+level5-inner-square-certified
+Solver	Solved	Median time	Median moves	Mean moves	Pareto front
+level5-inner-square-certified	1/1	178 s	2,594,013	2,594,013	yes

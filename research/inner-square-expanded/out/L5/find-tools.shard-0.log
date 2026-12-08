@@ -1,0 +1,37 @@
+Loaded cached L5 GeoGroup bb4729e08d3f297a
+orbits 14394 20101 ms
+incidence 20961 ms
+{"o":0,"size":8,"h":3,"cycleLength":8,"took":209,"failures":0,"ms":21194}
+{"o":12,"size":25728,"h":1,"cycleLength":8,"took":588,"failures":0,"ms":21914}
+{"o":354,"size":25248,"h":1,"cycleLength":8,"took":361,"failures":0,"ms":31279}
+{"o":432,"size":25248,"h":1,"cycleLength":8,"took":439,"failures":0,"ms":32540}
+{"o":750,"size":96,"h":1,"cycleLength":8,"took":56,"failures":0,"ms":36884}
+{"o":1500,"size":24,"h":1,"cycleLength":8,"took":60,"failures":0,"ms":46257}
+{"o":2250,"size":96,"h":1,"cycleLength":8,"took":73,"failures":0,"ms":56255}
+{"o":3000,"size":24,"h":4,"cycleLength":8,"took":109,"failures":0,"ms":64721}
+{"o":3168,"size":24,"h":1,"cycleLength":8,"took":11113,"failures":0,"ms":77660}
+{"o":3750,"size":24,"h":1,"cycleLength":8,"took":64,"failures":0,"ms":86543}
+{"o":4308,"size":25248,"h":1,"cycleLength":8,"took":434,"failures":0,"ms":95024}
+{"o":4500,"size":96,"h":1,"cycleLength":8,"took":76,"failures":0,"ms":97752}
+{"o":5250,"size":96,"h":1,"cycleLength":8,"took":53,"failures":0,"ms":107948}
+{"o":6000,"size":24,"h":1,"cycleLength":8,"took":90,"failures":0,"ms":117224}
+{"o":6750,"size":96,"h":1,"cycleLength":8,"took":69,"failures":0,"ms":127331}
+{"o":7500,"size":96,"h":1,"cycleLength":8,"took":28,"failures":0,"ms":136863}
+{"o":7614,"size":96,"h":1,"cycleLength":8,"took":20147,"failures":0,"ms":157976}
+{"o":8250,"size":3744,"h":1,"cycleLength":8,"took":91,"failures":0,"ms":166279}
+{"o":9000,"size":24,"h":1,"cycleLength":8,"took":95,"failures":0,"ms":176556}
+{"o":9084,"size":96,"h":1,"cycleLength":8,"took":20349,"failures":0,"ms":197918}
+{"o":9750,"size":120,"h":1,"cycleLength":8,"took":74,"failures":0,"ms":205836}
+{"o":10302,"size":96,"h":1,"cycleLength":8,"took":21284,"failures":0,"ms":233602}
+{"o":10500,"size":24,"h":1,"cycleLength":8,"took":71,"failures":0,"ms":236642}
+{"o":10944,"size":96,"h":1,"cycleLength":8,"took":21044,"failures":0,"ms":263508}
+{"o":11250,"size":24,"h":1,"cycleLength":8,"took":96,"failures":0,"ms":267852}
+{"o":12000,"size":24,"h":1,"cycleLength":8,"took":89,"failures":0,"ms":276941}
+{"o":12570,"size":24,"h":1,"cycleLength":8,"took":11267,"failures":0,"ms":294298}
+{"o":12750,"size":24,"h":1,"cycleLength":8,"took":82,"failures":0,"ms":296539}
+{"o":13500,"size":24,"h":1,"cycleLength":8,"took":86,"failures":0,"ms":306455}
+{"o":13548,"size":24,"h":4,"cycleLength":8,"took":26434,"failures":0,"ms":333553}
+{"o":13554,"size":24,"h":1,"cycleLength":8,"took":20058,"failures":0,"ms":353611}
+{"o":13560,"size":24,"h":4,"cycleLength":8,"took":23874,"failures":0,"ms":377485}
+{"o":14250,"size":24,"h":1,"cycleLength":8,"took":86,"failures":0,"ms":385203}
+{"done":true,"tools":2399,"pairTwisters":70,"failures":0,"examples":[],"ms":387505}

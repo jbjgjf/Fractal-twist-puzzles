@@ -1,0 +1,15 @@
+{
+  "level": 5,
+  "system": "inner-square",
+  "mode": "20",
+  "seed": 1,
+  "scrambleMoves": 20,
+  "displaced": 145101,
+  "inputSha256": "0a5810a99f7ef2fdc5f8f7eaf8801e350ba4d721b800ccf1695681f36b8a85fe",
+  "success": true,
+  "moves": 5315306,
+  "solveMs": 345115,
+  "observation": "{\"placements\":80829,\"twists\":1087,\"normalizationAtoms\":17,\"replaySelectedEntries\":21783212634,\"chainSites\":7233168,\"contextBuildMs\":25924}",
+  "notes": "Exactly solved with the full Level 5 square-subset move system; independently replayed over 21783212634 selected-cell updates. Not optimal. The 5315306-atom solution is kept as a typed array; output_moves is not materialised above 2000000 moves.",
+  "generatedAt": "2026-12-08T12:38:34.378Z"
+}

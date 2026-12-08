@@ -1,0 +1,21 @@
+Loaded cached L5 GeoGroup bb4729e08d3f297a
+orbits 14394 20542 ms
+incidence 21372 ms
+{"o":13,"size":27408,"h":8,"cycleLength":4,"took":2411,"failures":0,"ms":24136}
+{"o":109,"size":482592,"h":1,"cycleLength":4,"took":10259,"failures":0,"ms":35887}
+{"o":349,"size":25248,"h":1,"cycleLength":8,"took":426,"failures":0,"ms":39574}
+{"o":433,"size":25248,"h":4,"cycleLength":8,"took":553,"failures":0,"ms":41099}
+{"o":3163,"size":24,"h":4,"cycleLength":8,"took":16526,"failures":0,"ms":91966}
+{"o":3169,"size":24,"h":4,"cycleLength":8,"took":15044,"failures":0,"ms":107012}
+{"o":4309,"size":25248,"h":1,"cycleLength":8,"took":392,"failures":0,"ms":122318}
+{"o":4363,"size":93984,"h":1,"cycleLength":8,"took":1578,"failures":0,"ms":124497}
+{"o":7615,"size":24,"h":1,"cycleLength":8,"took":11391,"failures":0,"ms":177271}
+{"o":9085,"size":96,"h":4,"cycleLength":8,"took":23660,"failures":0,"ms":220772}
+{"o":10303,"size":96,"h":4,"cycleLength":8,"took":23878,"failures":0,"ms":260227}
+{"o":10945,"size":24,"h":1,"cycleLength":8,"took":11660,"failures":0,"ms":280190}
+{"o":11671,"size":24,"h":1,"cycleLength":8,"took":11674,"failures":0,"ms":301140}
+{"o":12571,"size":96,"h":1,"cycleLength":8,"took":20840,"failures":0,"ms":332921}
+{"o":13549,"size":24,"h":1,"cycleLength":8,"took":19794,"failures":0,"ms":365687}
+{"o":13555,"size":24,"h":1,"cycleLength":8,"took":17023,"failures":0,"ms":382710}
+{"o":13561,"size":24,"h":1,"cycleLength":8,"took":16193,"failures":0,"ms":398903}
+{"done":true,"tools":2399,"pairTwisters":81,"failures":0,"examples":[],"ms":407079}

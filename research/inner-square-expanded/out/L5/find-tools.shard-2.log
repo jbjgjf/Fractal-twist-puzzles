@@ -1,0 +1,35 @@
+Loaded cached L5 GeoGroup bb4729e08d3f297a
+orbits 14394 18594 ms
+incidence 19370 ms
+{"o":350,"size":25248,"h":1,"cycleLength":4,"took":723,"failures":0,"ms":25711}
+{"o":500,"size":24,"h":1,"cycleLength":8,"took":61,"failures":0,"ms":27203}
+{"o":1250,"size":384,"h":1,"cycleLength":8,"took":19,"failures":0,"ms":36901}
+{"o":2000,"size":24,"h":1,"cycleLength":8,"took":79,"failures":0,"ms":46442}
+{"o":2750,"size":24,"h":1,"cycleLength":8,"took":93,"failures":0,"ms":55902}
+{"o":3164,"size":24,"h":1,"cycleLength":8,"took":11183,"failures":0,"ms":71399}
+{"o":3500,"size":24,"h":1,"cycleLength":8,"took":61,"failures":0,"ms":75533}
+{"o":4250,"size":672,"h":1,"cycleLength":8,"took":97,"failures":0,"ms":86679}
+{"o":4310,"size":25248,"h":1,"cycleLength":8,"took":759,"failures":0,"ms":88442}
+{"o":4532,"size":63168,"h":1,"cycleLength":8,"took":962,"failures":0,"ms":92376}
+{"o":5000,"size":24,"h":1,"cycleLength":8,"took":91,"failures":0,"ms":98374}
+{"o":5750,"size":96,"h":1,"cycleLength":8,"took":57,"failures":0,"ms":108170}
+{"o":5960,"size":24,"h":1,"cycleLength":8,"took":11247,"failures":0,"ms":121690}
+{"o":6500,"size":120,"h":1,"cycleLength":8,"took":64,"failures":0,"ms":128801}
+{"o":7250,"size":96,"h":1,"cycleLength":8,"took":69,"failures":0,"ms":138860}
+{"o":8000,"size":24,"h":1,"cycleLength":8,"took":77,"failures":0,"ms":147865}
+{"o":8750,"size":24,"h":1,"cycleLength":8,"took":68,"failures":0,"ms":157637}
+{"o":9086,"size":24,"h":1,"cycleLength":8,"took":11132,"failures":0,"ms":172431}
+{"o":9500,"size":192,"h":1,"cycleLength":8,"took":75,"failures":0,"ms":177765}
+{"o":10250,"size":96,"h":1,"cycleLength":8,"took":91,"failures":0,"ms":186236}
+{"o":10304,"size":24,"h":1,"cycleLength":8,"took":11374,"failures":0,"ms":198104}
+{"o":11000,"size":24,"h":1,"cycleLength":8,"took":79,"failures":0,"ms":207216}
+{"o":11672,"size":96,"h":1,"cycleLength":8,"took":21429,"failures":0,"ms":236989}
+{"o":11750,"size":24,"h":1,"cycleLength":8,"took":87,"failures":0,"ms":238022}
+{"o":12500,"size":24,"h":1,"cycleLength":8,"took":87,"failures":0,"ms":247067}
+{"o":12572,"size":96,"h":4,"cycleLength":8,"took":24015,"failures":0,"ms":271820}
+{"o":13250,"size":24,"h":1,"cycleLength":8,"took":62,"failures":0,"ms":280815}
+{"o":13550,"size":24,"h":1,"cycleLength":8,"took":20346,"failures":0,"ms":304763}
+{"o":13556,"size":24,"h":4,"cycleLength":8,"took":26262,"failures":0,"ms":331025}
+{"o":13562,"size":24,"h":1,"cycleLength":8,"took":20225,"failures":0,"ms":351250}
+{"o":14000,"size":24,"h":1,"cycleLength":8,"took":74,"failures":0,"ms":357008}
+{"done":true,"tools":2399,"pairTwisters":65,"failures":0,"examples":[],"ms":362742}

@@ -1,0 +1,29 @@
+{
+  "level": 5,
+  "moveSystem": "inner-square",
+  "completeGroupOrderCertificate": true,
+  "completeSolverCertificate": true,
+  "atoms": 2000169,
+  "standardAtoms": 754155,
+  "additionalAtoms": 1246014,
+  "targets": 685443,
+  "orbits": 14394,
+  "maxOrbit": 482592,
+  "pureCycleOrbits": 14394,
+  "maxCycleWord": 8,
+  "pairGenerators": 479,
+  "stabilizerChainSites": 9556818,
+  "basis": {
+    "dimension4": 14857,
+    "dimension3": 16,
+    "rows4": 1275,
+    "imageOrderLog2": 1730,
+    "distinctGeneratorImages": 2053
+  },
+  "groupOrderDigits": 11368508,
+  "groupOrderSha256": "192b57b3594504aa22b88e10520c1f3943f2c08b5861d5d2553def1deaa46562",
+  "countingDiameterLowerBound": 1804220,
+  "catalogSha256": "e5a712baf09a7eb942be0dcecf4e22701c20b8f6fdf9fab050140b344da44ad7",
+  "toolDataSha256": "57c6648bf894994adc127ac754263afcffbe1125fb3ee3219bc6ab2852d4edb8",
+  "ms": 522538
+}

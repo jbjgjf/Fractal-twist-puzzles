@@ -1,0 +1,11 @@
+{
+  "level": 5,
+  "complete": true,
+  "method": "radial-interval lemma, validated against the level 2-4 exhaustive CCD audit",
+  "additionalTargets": 434058,
+  "additionalAtoms": 1246014,
+  "halfTurnOnlyTargets": 28080,
+  "selectedCellsOverTargets": 60083040,
+  "largestTarget": 10240,
+  "catalogSha256": "e5a712baf09a7eb942be0dcecf4e22701c20b8f6fdf9fab050140b344da44ad7"
+}

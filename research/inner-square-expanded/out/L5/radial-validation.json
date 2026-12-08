@@ -1,0 +1,202 @@
+{
+  "identicalToExhaustiveAudit": true,
+  "maxLevel": 4,
+  "report": [
+    {
+      "level": 2,
+      "pattern": 0,
+      "targets": 23,
+      "ms": 6,
+      "maxUnionComponents": 2
+    },
+    {
+      "level": 2,
+      "pattern": 1,
+      "targets": 5,
+      "ms": 1,
+      "maxUnionComponents": 1
+    },
+    {
+      "level": 2,
+      "pattern": 2,
+      "targets": 7,
+      "ms": 0,
+      "maxUnionComponents": 2
+    },
+    {
+      "level": 2,
+      "pattern": 3,
+      "targets": 1,
+      "ms": 0,
+      "maxUnionComponents": 1
+    },
+    {
+      "level": 3,
+      "pattern": 0,
+      "targets": 107,
+      "ms": 4,
+      "maxUnionComponents": 4
+    },
+    {
+      "level": 3,
+      "pattern": 1,
+      "targets": 23,
+      "ms": 2,
+      "maxUnionComponents": 2
+    },
+    {
+      "level": 3,
+      "pattern": 2,
+      "targets": 31,
+      "ms": 2,
+      "maxUnionComponents": 3
+    },
+    {
+      "level": 3,
+      "pattern": 3,
+      "targets": 5,
+      "ms": 3,
+      "maxUnionComponents": 1
+    },
+    {
+      "level": 3,
+      "pattern": 4,
+      "targets": 87,
+      "ms": 2,
+      "maxUnionComponents": 3
+    },
+    {
+      "level": 3,
+      "pattern": 5,
+      "targets": 7,
+      "ms": 3,
+      "maxUnionComponents": 2
+    },
+    {
+      "level": 3,
+      "pattern": 6,
+      "targets": 33,
+      "ms": 5,
+      "maxUnionComponents": 1
+    },
+    {
+      "level": 3,
+      "pattern": 7,
+      "targets": 1,
+      "ms": 4,
+      "maxUnionComponents": 1
+    },
+    {
+      "level": 4,
+      "pattern": 0,
+      "targets": 555,
+      "ms": 35,
+      "maxUnionComponents": 7
+    },
+    {
+      "level": 4,
+      "pattern": 1,
+      "targets": 107,
+      "ms": 57,
+      "maxUnionComponents": 4
+    },
+    {
+      "level": 4,
+      "pattern": 2,
+      "targets": 131,
+      "ms": 27,
+      "maxUnionComponents": 3
+    },
+    {
+      "level": 4,
+      "pattern": 3,
+      "targets": 23,
+      "ms": 63,
+      "maxUnionComponents": 2
+    },
+    {
+      "level": 4,
+      "pattern": 4,
+      "targets": 363,
+      "ms": 40,
+      "maxUnionComponents": 4
+    },
+    {
+      "level": 4,
+      "pattern": 5,
+      "targets": 31,
+      "ms": 43,
+      "maxUnionComponents": 3
+    },
+    {
+      "level": 4,
+      "pattern": 6,
+      "targets": 135,
+      "ms": 67,
+      "maxUnionComponents": 2
+    },
+    {
+      "level": 4,
+      "pattern": 7,
+      "targets": 5,
+      "ms": 80,
+      "maxUnionComponents": 1
+    },
+    {
+      "level": 4,
+      "pattern": 8,
+      "targets": 551,
+      "ms": 32,
+      "maxUnionComponents": 5
+    },
+    {
+      "level": 4,
+      "pattern": 9,
+      "targets": 87,
+      "ms": 47,
+      "maxUnionComponents": 3
+    },
+    {
+      "level": 4,
+      "pattern": 10,
+      "targets": 155,
+      "ms": 45,
+      "maxUnionComponents": 2
+    },
+    {
+      "level": 4,
+      "pattern": 11,
+      "targets": 7,
+      "ms": 83,
+      "maxUnionComponents": 2
+    },
+    {
+      "level": 4,
+      "pattern": 12,
+      "targets": 619,
+      "ms": 48,
+      "maxUnionComponents": 3
+    },
+    {
+      "level": 4,
+      "pattern": 13,
+      "targets": 33,
+      "ms": 121,
+      "maxUnionComponents": 1
+    },
+    {
+      "level": 4,
+      "pattern": 14,
+      "targets": 329,
+      "ms": 120,
+      "maxUnionComponents": 2
+    },
+    {
+      "level": 4,
+      "pattern": 15,
+      "targets": 1,
+      "ms": 150,
+      "maxUnionComponents": 1
+    }
+  ]
+}

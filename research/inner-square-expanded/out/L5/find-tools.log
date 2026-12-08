@@ -1,0 +1,20 @@
+Loaded cached L5 GeoGroup bb4729e08d3f297a
+orbits 14394 10738 ms
+incidence 11343 ms
+{"o":0,"size":8,"h":3,"cycleLength":8,"took":124,"failures":0,"ms":11467}
+orbit 4: missing flip
+{"o":4,"size":78576,"h":8,"cycleLength":4,"took":1851,"failures":1,"ms":13980}
+{"o":12,"size":25728,"h":1,"cycleLength":8,"took":299,"failures":1,"ms":15240}
+{"o":13,"size":27408,"h":8,"cycleLength":4,"took":717,"failures":1,"ms":15957}
+orbit 106: no cycle
+orbit 107: missing flip
+{"o":107,"size":3072,"h":8,"cycleLength":8,"took":648082,"failures":3,"ms":693804}
+{"o":109,"size":482592,"h":1,"cycleLength":4,"took":6588,"failures":3,"ms":700448}
+orbit 212: no cycle
+orbit 215: no cycle
+{"o":250,"size":384,"h":1,"cycleLength":8,"took":61,"failures":5,"ms":778549}
+orbit 266: no cycle
+orbit 269: no cycle
+orbit 320: no cycle
+orbit 323: no cycle
+{"o":349,"size":25248,"h":1,"cycleLength":8,"took":281,"failures":9,"ms":895228}

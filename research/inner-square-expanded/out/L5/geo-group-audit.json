@@ -1,0 +1,37 @@
+{
+  "agreesWithSparseGroup": true,
+  "report": [
+    {
+      "level": 3,
+      "system": "standard",
+      "atoms": 3591,
+      "targets": 1197,
+      "entries": 255672,
+      "orbits": 164
+    },
+    {
+      "level": 3,
+      "system": "inner-square",
+      "atoms": 5565,
+      "targets": 1887,
+      "entries": 304728,
+      "orbits": 116
+    },
+    {
+      "level": 4,
+      "system": "standard",
+      "atoms": 44784,
+      "targets": 14928,
+      "entries": 6631848,
+      "orbits": 3050
+    },
+    {
+      "level": 4,
+      "system": "inner-square",
+      "atoms": 91602,
+      "targets": 31398,
+      "entries": 8464104,
+      "orbits": 1294
+    }
+  ]
+}

@@ -8,7 +8,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import type { Vector3Tuple } from 'three';
-import { createMengerPuzzleState, validateTurnTargetRotation } from '@menger/engine';
+import { createMengerPuzzleState, generateMoveSystemTurnTargets, loadMoveSystemData, validateTurnTargetRotation } from '@menger/engine';
 import {
   createSeededRng,
   innerSquareCosetOf,
@@ -62,9 +62,12 @@ test('the inner-square system adds exactly the 18 audited ring targets, all lega
   assert.equal(innerSquareMengerPuzzleModel.legalMoves(state).length, 468 + 54);
 });
 
-test('the inner-square system is refused where it is not defined', () => {
+test('the inner-square system loads its Level 5 catalog on demand', async () => {
   assert.equal(createMengerPuzzleState(3, { moveSystem: 'inner-square' }).turnTargets.filter(t => t.family === 'ring').length, 690);
-  assert.throws(() => createMengerPuzzleState(5, { moveSystem: 'inner-square' }), /not defined for level 5/);
+  // Level 5 is defined, but its 4.5 MB radial catalog must be loaded before ring targets exist.
+  assert.throws(() => generateMoveSystemTurnTargets('inner-square', 5), /loadMoveSystemData/);
+  await loadMoveSystemData('inner-square', 5);
+  assert.equal(generateMoveSystemTurnTargets('inner-square', 5).length, 434058);
 });
 
 test('ψ: 24 of the 54 ring atoms leave the standard coset, no standard atom does', () => {

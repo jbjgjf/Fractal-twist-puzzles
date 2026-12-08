@@ -11,11 +11,34 @@ export type MoveSystem = 'standard' | 'inner-square';
 
 export const moveSystems: readonly MoveSystem[] = ['standard', 'inner-square'];
 
+/**
+ * Exhaustive Level 5 catalog in radial form: a target is every cell of its
+ * plane whose doubled-squared radial interval about `pivot` lies in one of
+ * `rings` (research/inner-square-expanded/level5/radial-catalog.ts). It is
+ * 4.5 MB, so it is loaded on demand by `loadMoveSystemData` rather than
+ * bundled with every engine consumer.
+ */
+export interface RadialInnerSquareCatalog {
+  level: number;
+  encoding: 'radial-rings';
+  profiles: Array<{ pattern: number; targets: Array<{ pivot: number[]; rings: number[][]; n: number; side: number; angles: number[] }> }>;
+}
+const radialCatalogs = new Map<number, RadialInnerSquareCatalog>();
+const lazyInnerSquareLevels = [5];
+export const registerInnerSquareCatalog = (data: RadialInnerSquareCatalog): void => { radialCatalogs.set(data.level, data); };
+export const getInnerSquareRadialCatalog = (level: number): RadialInnerSquareCatalog | undefined => radialCatalogs.get(level);
+/** Must be awaited before creating an inner-square state at a lazily catalogued level. */
+export const loadMoveSystemData = async (system: MoveSystem, level: number): Promise<void> => {
+  if (system !== 'inner-square' || !lazyInnerSquareLevels.includes(level) || radialCatalogs.has(level)) return;
+  const data = (await import('./data/innerSquareCatalogL5.json')).default as unknown as RadialInnerSquareCatalog;
+  registerInnerSquareCatalog(data);
+};
+
 /** Levels a system is defined for; `null` means "every level the engine supports". */
 export const moveSystemLevels: Record<MoveSystem, readonly number[] | null> = {
   standard: null,
   // Level2 keeps its stable 18 audited IDs; higher levels come from the exhaustive catalog.
-  'inner-square': [1, 2, ...Object.keys(catalog).map(Number)],
+  'inner-square': [1, 2, ...Object.keys(catalog).map(Number), ...lazyInnerSquareLevels],
 };
 
 export const isMoveSystemAvailable = (system: MoveSystem, level: number): boolean =>
@@ -40,6 +63,9 @@ const perpIndices: Record<AxisName, [number, number]> = { X: [1, 2], Y: [2, 0], 
  */
 export const generateInnerSquareTurnTargets = (level: number): TurnTarget[] => {
   if (level === 1) return [];
+  const radial = radialCatalogs.get(level);
+  if (radial) return radialTurnTargets(level, radial);
+  if (lazyInnerSquareLevels.includes(level)) throw new Error(`Await loadMoveSystemData('inner-square', ${level}) before creating this state`);
   if (level !== 2) {
     const data = (catalog as Record<string, { profiles: Array<{ pattern: number; targets: Array<{ pivot: number[]; cells: number[][]; angles: number[] }> }> }>)[level];
     if (!data) throw new Error(`No exhaustive inner-square catalog for Level ${level}`);
@@ -92,6 +118,33 @@ export const generateInnerSquareTurnTargets = (level: number): TurnTarget[] => {
           },
           affectedCountEstimate: cellCount,
         });
+      }
+    }
+  }
+  return targets;
+};
+
+const radialTurnTargets = (level: number, data: RadialInnerSquareCatalog): TurnTarget[] => {
+  const size = 3 ** level; const extent = (size - 1) / 2;
+  const targets: TurnTarget[] = [];
+  for (const axisName of axisNames) {
+    const axis = axisNames.indexOf(axisName); const [u, v] = perpIndices[axisName];
+    for (let layer = -extent; layer <= extent; layer++) {
+      let digits = layer + extent; let pattern = 0;
+      for (let d = 0; d < level; d++) { if (digits % 3 !== 1) pattern |= 1 << d; digits = Math.floor(digits / 3); }
+      for (const [i, t] of data.profiles[pattern]!.targets.entries()) {
+        const pivot: Vector3Tuple = [0, 0, 0]; pivot[axis] = layer; pivot[u] = t.pivot[0]!; pivot[v] = t.pivot[1]!;
+        const PU = 2 * t.pivot[0]!, PV = 2 * t.pivot[1]!, half = t.side - 1;
+        const id = `ring:n${level}:${axisName}${layer}:i${i}`;
+        targets.push({ id, name: id, kind: 'extension', family: 'ring', axisName, axis: axisVectors[axisName],
+          scale: t.side, depth: 0, pivot, affectedCountEstimate: t.n,
+          selector: (p) => {
+            if (p[axis] !== layer) return false;
+            const X = Math.abs(2 * p[u]! - PU), Y = Math.abs(2 * p[v]! - PV);
+            if (X > half || Y > half) return false;
+            const a = Math.max(X - 1, 0) ** 2 + Math.max(Y - 1, 0) ** 2, b = (X + 1) ** 2 + (Y + 1) ** 2;
+            return t.rings.some(([lo, hi]) => a >= lo! && b <= hi!);
+          } });
       }
     }
   }

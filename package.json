@@ -27,6 +27,7 @@
     "test:l4": "node --import tsx --test research/level4/test/*.test.ts",
     "verify:l4:synthetic": "node --import tsx research/level4/synthetic.ts",
     "bench": "npm run bench --workspace=@menger/solver-core --",
+    "test:vicsek": "npm test --workspace=@menger/vicsek",
     "test:block-restoration": "node --import tsx --test research/block-restoration/*.test.ts",
     "prove:block-restoration": "node --import tsx research/block-restoration/counting-bound.ts && node --import tsx research/block-restoration/census.ts",
     "test:recursive": "node --import tsx --test research/recursive-fractal/test/*.test.ts",

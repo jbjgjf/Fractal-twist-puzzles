@@ -13,6 +13,7 @@
 - [`research/benchmarking.md`](research/benchmarking.md) — benchmark methodology, the CLI, and how to add a new experiment.
 - [`research/level3-solver-completion-audit.md`](research/level3-solver-completion-audit.md) — independent Level 3 completion audit, browser-safety changes, and current Level-n God's-number bounds.
 - [`play/overview.md`](play/overview.md) — the Play app's source layout and where its docs live.
+- [`play/vicsek-rotation-system.md`](play/vicsek-rotation-system.md) — the Vicsek Twist page (`/vicsek`): layers, square turn targets per layer, catalog sizes for Levels 1–3, keyboard and touch controls.
 
 ## Current Research Focus: The Inner-Square Move System
 

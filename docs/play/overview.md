@@ -20,6 +20,8 @@ apps/play/src/
   input/        keyboard command registry
   types/        Play-only types (PuzzleState, DragPreview, InteractionMode), re-exporting
                 @menger/engine's MengerPuzzleState and friends
+  octahedron/   the /octahedron page (Sierpiński octahedron, over @menger/octahedron)
+  vicsek/       the /vicsek page (Vicsek fractal, over @menger/vicsek) — see vicsek-rotation-system.md
 ```
 
 See [`docs/architecture/overview.md`](../architecture/overview.md) for the full dependency picture.

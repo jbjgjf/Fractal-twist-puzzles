@@ -36,6 +36,10 @@
       "destination": "/octahedron.html"
     },
     {
+      "source": "/vicsek",
+      "destination": "/vicsek.html"
+    },
+    {
       "source": "/demo",
       "destination": "/index.html"
     }

@@ -8,3 +8,5 @@ export * from './moveSystems';
 export * from './rotationLegality';
 export * from './moves';
 export * from './puzzleState';
+export * from './generateVicsek';
+export * from './vicsekPuzzleState';

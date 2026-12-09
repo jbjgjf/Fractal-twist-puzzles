@@ -20,5 +20,8 @@
 - [`research/isef-research-brief.md`](research/isef-research-brief.md) — English research brief, established results and open work.
 - [`research/inner-square-results.md`](research/inner-square-results.md) — held-out seed comparisons regenerated from raw data.
 - [`algorithms/inner-square-certified-solver.md`](algorithms/inner-square-certified-solver.md) — implementation, block restoration and Variant D, and CLI and Lab usage.
+- [`proofs/inner-square-level5.md`](proofs/inner-square-level5.md) — Level 5: radial-interval lemma and exhaustive catalog, stabilizer-chain transport, certificate (exact |G|, 11,368,508 digits) and complete solver.
+- [`algorithms/level5-inner-square-certified-solver.md`](algorithms/level5-inner-square-certified-solver.md) — the Level 5 solver, its typed-array group and the Lab's compact model.
+- [`research/level5-development-log.md`](research/level5-development-log.md) — how the Level 5 solver was built: each obstacle, failed attempts, measurements and design decisions.
 
 The earlier Level 3 and Level 4 documents above establish results for the `standard` move system. Both the Lab and the CLI now default to `inner-square`.

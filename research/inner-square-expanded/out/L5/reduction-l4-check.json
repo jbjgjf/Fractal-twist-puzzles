@@ -7,48 +7,48 @@
       "seed": 1,
       "length": 20,
       "displaced": 98,
-      "moves": 8638,
-      "placements": 107,
+      "moves": 7484,
+      "placements": 85,
       "twists": 20,
       "normalization": 8,
-      "selectedEntries": 12696699,
-      "ms": 802
+      "selectedEntries": 10578875,
+      "ms": 620
     },
     {
       "costUnit": 8192,
       "seed": 2,
       "length": 20,
       "displaced": 140,
-      "moves": 17194,
-      "placements": 131,
-      "twists": 86,
+      "moves": 15282,
+      "placements": 102,
+      "twists": 80,
       "normalization": 13,
-      "selectedEntries": 39121479,
-      "ms": 1333
+      "selectedEntries": 35112567,
+      "ms": 862
     },
     {
       "costUnit": 8192,
       "seed": 3,
       "length": 200,
       "displaced": 11787,
-      "moves": 1040892,
-      "placements": 13087,
-      "twists": 662,
+      "moves": 850237,
+      "placements": 10179,
+      "twists": 639,
       "normalization": 51,
-      "selectedEntries": 2792575784,
-      "ms": 68517
+      "selectedEntries": 2212754780,
+      "ms": 33422
     },
     {
       "costUnit": 8192,
       "seed": 4,
       "length": 1000,
       "displaced": 60670,
-      "moves": 3230031,
-      "placements": 38792,
-      "twists": 1373,
+      "moves": 2814568,
+      "placements": 32715,
+      "twists": 1303,
       "normalization": 86,
-      "selectedEntries": 8227413040,
-      "ms": 179810
+      "selectedEntries": 7073029712,
+      "ms": 77871
     }
   ]
 }

@@ -1,7 +1,7 @@
 # Level 5 Certified Solver for the Inner-Square Move System
 
 `level5-inner-square-certified` solves every reachable state of the Level 5 Menger cube (3,200,000 cells) under the full `inner-square` move system: slices, recursive extensions and slabs, and every legal single-plane square-envelope subset rotation, 2,000,169 atomic moves in total.
-Its completeness rests on the [Level 5 certificate](../proofs/inner-square-level5.md); this page describes the implementation.
+Its completeness rests on the [Level 5 certificate](../proofs/inner-square-level5.md); this page describes the implementation. The [development log](../research/level5-development-log.md) records how it was built and why each design choice was made.
 
 ## Execution
 

@@ -9,6 +9,7 @@ Level 5 changes three things:
 - how the signature image is realised by words.
 
 Scripts are in `research/inner-square-expanded/level5/`, and outputs are in `research/inner-square-expanded/out/L5/` and `out/certificate-L5.json`.
+The [development log](../research/level5-development-log.md) records how these methods were found, including the approaches that failed.
 
 ## A. The radial-interval lemma and the exhaustive catalog
 

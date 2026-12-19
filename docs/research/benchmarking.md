@@ -22,7 +22,15 @@ The same `runBenchmark()` call also backs `apps/lab`'s "Run benchmark" button (i
 
 The lab lists only algorithms that declare `completeIn` for the selected move system, meaning they solve every reachable state of it. `level2-slice-reduction` is listed for standard and `level2-inner-square-coset` for inner-square because both have a certified fallback. Generator-subset solvers (`level2-block-quotient`, `level3-block-quotient`) remain available through the CLI.
 
-The "Moves vs. compute" page at `/lab/compare` compares every listed solver for one level and move system on identical seeded scrambles. The scrambles come from the reference solver's generator set. It plots the median wall time (log scale) against the median solution length with per-seed points, and marks the Pareto front: the solvers for which no other solver is at least as good on both axes and better on one. The two L2 rotation solvers accept any of the 24 completed orientations. The other solvers use the fixed orientation. Each solver gets one untimed warm-up solve first, and the solver order rotates per seed. Times come from one browser worker on one device, so they are descriptive and not a performance claim.
+The "Moves vs. compute" page at `/lab/compare` compares every listed solver for one level and move system on identical seeded scrambles. The scrambles come from the reference solver's generator set. It plots the median prepared solve time (log scale) against the median solution length with per-seed points, and marks the Pareto front: the solvers for which no other solver is at least as good on both axes and better on one.
+
+Below the chart, an **overall ranking** adds:
+- the success rate;
+- preparation time and cold first-solve time;
+- a cost per solved problem, `preparation / N + prepared solve + moves × w`, with the weight w (s/move) and amortization N set on the page;
+- search effort and memory, where measurable.
+
+Each solver runs alone in a fresh worker, with a time limit per phase. The two L2 rotation solvers accept any of the 24 completed orientations, so they are ranked separately from the exact solvers. `npm run perf:compare` runs the same comparison from the command line with one Node process per solver, and also measures memory. The phases, the measurement scope, the ranking rules and the limits are in [`lab-overall-performance.md`](lab-overall-performance.md). Times come from one device, so they are descriptive and not a performance claim.
 
 ## Comparing results
 

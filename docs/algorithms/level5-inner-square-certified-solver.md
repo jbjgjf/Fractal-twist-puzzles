@@ -56,6 +56,7 @@ Building the context (catalog, group, orbits, incidence, Ψ basis, tools) takes 
 The solution is kept as an `Int32Array` of atom indices. `output_moves` is materialised only up to 2,000,000 moves.
 
 In the Lab, selecting Level 5 lowers the scramble length to at most 3 and the seed count to 1, and the page shows the worker's progress line.
-`research/inner-square-expanded/level5/browser-check.mjs` drives the comparison page in headless Chrome. With a 2-move scramble the worker built the group in about 8 s and finished the solve in 178 s (2,594,013 moves).
+The overall comparison measures preparation, one cold solve on an extra unranked seed, and one prepared solve, so a Level 5 comparison runs two solves (see [`../research/lab-overall-performance.md`](../research/lab-overall-performance.md)).
+`research/inner-square-expanded/level5/browser-check.mjs` drives the comparison page in headless Chrome. On the earlier single-solve page, with a 2-move scramble, the worker built the group in about 8 s and finished the solve in 178 s (2,594,013 moves).
 
 Solutions are not optimal, and the move counts are upper-bound witnesses for individual states, not distances.

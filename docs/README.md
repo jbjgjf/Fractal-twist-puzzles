@@ -10,6 +10,7 @@
 - [`research/level4-results.md`](research/level4-results.md) — numerical certificates, full-generator runs, direct all-orbit construction and limits of the conclusions.
 - [`research/level4-handoff.md`](research/level4-handoff.md) — code map, reproduction and continuation notes.
 - [`research/benchmarking.md`](research/benchmarking.md) — benchmark methodology, the CLI, and how to add a new experiment.
+- [`research/lab-overall-performance.md`](research/lab-overall-performance.md) — the Lab's overall solver comparison: phases and what each time includes, cost formula, ranking rules, search and memory metrics, limits, reproduction and results ([development log](research/lab-overall-performance-development-log.md)).
 - [`research/level3-solver-completion-audit.md`](research/level3-solver-completion-audit.md) — independent Level 3 completion audit, browser-safety changes, and current Level-n God's-number bounds.
 - [`play/overview.md`](play/overview.md) — the Play app's source layout and where its docs live.
 

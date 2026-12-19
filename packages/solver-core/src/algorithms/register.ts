@@ -36,3 +36,8 @@ registerAlgorithm(level4InnerSquareCertifiedAlgorithm);
 
 import { level5InnerSquareCertifiedAlgorithm } from './innerSquareLevel5Solver';
 registerAlgorithm(level5InnerSquareCertifiedAlgorithm);
+
+import { level2RecursiveFractalAlgorithm, level3RecursiveFractalAlgorithm, level4RecursiveFractalAlgorithm } from './recursiveFractalSolver';
+registerAlgorithm(level2RecursiveFractalAlgorithm);
+registerAlgorithm(level3RecursiveFractalAlgorithm);
+registerAlgorithm(level4RecursiveFractalAlgorithm);

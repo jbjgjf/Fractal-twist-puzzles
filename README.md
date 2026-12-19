@@ -58,6 +58,24 @@ in the target-turn metric. A general-level legal-move formula also gives
 `G_n = Ω(20^n/n)`. See the [proof](docs/proofs/level4-completeness.md) and
 [solver description](docs/algorithms/level4-slice-reduction-solver.md).
 
+## Recursive fractal reduction
+
+`level2-recursive-fractal`, `level3-recursive-fractal` and `level4-recursive-fractal` solve both
+move systems (standard and inner-square) recursively: a Level n state is reduced until its 3×3×3 leaf blocks are rigid, the
+block arrangement is solved as a Level n−1 puzzle by the same algorithm (down to the Level 1 base
+case), and each macro move is lifted back. Only cells torn by fine moves (including every inner-square
+ring) are re-seated with 3-cycles; in the inner-square system that residual goes through the certified
+expanded reduction.
+On the committed Level 4 scramble (seed 2, length 20) it needs 270,688 moves instead of 3,597,367.
+
+```bash
+npm run test:recursive
+node --import tsx research/recursive-fractal/compare.ts levels=2 lengths=20,100 seeds=1-10
+```
+
+See the [algorithm description](docs/algorithms/recursive-fractal-reduction.md). In the Lab, pick
+"Historical system" to list it.
+
 ## Inner-square system (current research)
 
 Lab and the benchmark CLI default to the expanded system containing slice,
@@ -104,6 +122,8 @@ apps/
 packages/
   engine/      pure puzzle mechanics — positions, frames, turn targets, move application
   solver-core/ PuzzleModel + SolverAlgorithm interfaces, registry, benchmark runner, CLI
+  octahedron/  Sierpiński-octahedron puzzle model and solvers (/octahedron)
+  vicsek/      Vicsek-fractal puzzle model: layers, square turn targets, moves (/vicsek)
 research/
   results/     committed, reproducible benchmark JSON output
 docs/
@@ -171,6 +191,14 @@ on phones while working on a mouse.
 
 Keyboard bindings are centralized in `apps/play/src/input/keyboardControls.ts` and generated from the active level's turn targets rather than hardcoded per target — see `findKeyboardCommand`.
 
+### Vicsek Twist (`/vicsek`)
+
+A second fractal puzzle on the 3D Vicsek fractal (the recursive cross), Levels 1–3. Layers are one cube thick; a
+layer can hold several turn targets, each with a square outline about its pivot and no collision while turning
+(9 / 63 / 657 targets at Levels 1 / 2 / 3). Keyboard and touch controls mirror the Menger cube: X/Y/Z axis,
+[ ] layer, Q/E target, −/= size, A/S/D turn, tap a face to pick. See
+[`docs/play/vicsek-rotation-system.md`](docs/play/vicsek-rotation-system.md).
+
 ## apps/lab — the algorithm lab
 
 All solver interaction lives in `apps/lab` (the Play app is manual play only). **Level 3 runs on desktop
@@ -196,6 +224,7 @@ of the Play app's rendering policy.
 - [`docs/algorithms/level3-slice-reduction-solver.md`](docs/algorithms/level3-slice-reduction-solver.md) — the Level 3 slice-reduction solver (full generator set).
 - [`docs/research/benchmarking.md`](docs/research/benchmarking.md) — benchmark methodology and how to add new algorithms/experiments.
 - [`docs/research/level3-solver-completion-audit.md`](docs/research/level3-solver-completion-audit.md) — Level 3 completion audit, browser execution policy, and current God's-number bounds.
+- [`docs/play/vicsek-rotation-system.md`](docs/play/vicsek-rotation-system.md) — the Vicsek Twist rotation system: layers, square turn targets, catalog sizes, controls.
 - [`docs/adr/`](docs/adr/) — architecture decision records.
 
 ## License

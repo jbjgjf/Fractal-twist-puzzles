@@ -540,8 +540,8 @@ export default function PlayApp() {
               <li><a className="text-cyan-300 hover:text-cyan-200" href="#game-title">Play the 3D puzzle</a></li>
               <li><a className="text-cyan-300 hover:text-cyan-200" href="/menger/keyboard">Read the keyboard guide</a></li>
               <li><a className="text-cyan-300 hover:text-cyan-200" href="/menger/lab">Open the solver algorithm lab</a></li>
-              <li><a className="text-cyan-300 hover:text-cyan-200" href="/vicsek">Explore the Vicsek fractal</a></li>
               <li><a className="text-cyan-300 hover:text-cyan-200" href="/octahedron">Try the octahedron puzzle</a></li>
+              <li><a className="text-cyan-300 hover:text-cyan-200" href="/vicsek">Try the Vicsek fractal puzzle</a></li>
             </ul>
             <p className="mt-5 text-xs leading-5 text-slate-400">
               Runs locally in a modern WebGL browser. No account, download, or installation is required.

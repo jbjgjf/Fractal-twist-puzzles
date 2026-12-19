@@ -11,6 +11,7 @@ export default defineConfig({
         main: resolve(process.cwd(), 'index.html'),
         keyboard: resolve(process.cwd(), 'keyboard.html'),
         octahedron: resolve(process.cwd(), 'octahedron.html'),
+        vicsek: resolve(process.cwd(), 'vicsek.html'),
       },
     },
   },
@@ -22,7 +23,7 @@ export default defineConfig({
     // esbuild pre-bundling. The @menger/* workspace packages are excluded
     // too so Vite treats their TS source as part of this app rather than
     // trying to pre-bundle them as opaque dependencies.
-    exclude: ['cubing', 'cubing/kpuzzle', 'cubing/puzzles', 'cubing/search', '@menger/engine', '@menger/solver-core', '@menger/octahedron', '@menger/theme'],
+    exclude: ['cubing', 'cubing/kpuzzle', 'cubing/puzzles', 'cubing/search', '@menger/engine', '@menger/solver-core', '@menger/octahedron', '@menger/vicsek', '@menger/theme'],
     esbuildOptions: {
       target: 'esnext',
     },

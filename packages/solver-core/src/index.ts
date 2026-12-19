@@ -14,6 +14,7 @@ export type {
   SolverInputState,
   SolverMove,
   SolverProgress,
+  SolverRecursionLevel,
   SolverRunResult,
 } from './algorithm/types';
 export { registerAlgorithm, getAlgorithm, listAlgorithms } from './algorithm/registry';
@@ -52,3 +53,14 @@ export { createGeoPuzzleModel, isGeoPuzzleState } from './model/geoPuzzleModel';
 export type { GeoPuzzleState } from './model/geoPuzzleModel';
 
 export { shareCommutatorSetup } from './algorithms/mengerSharedCorrection';
+
+export {
+  chooseMacroTarget,
+  createRecursiveFractalAlgorithm,
+  level2RecursiveFractalAlgorithm,
+  level3RecursiveFractalAlgorithm,
+  level4RecursiveFractalAlgorithm,
+  solveRecursiveFractal,
+} from './algorithms/recursiveFractalSolver';
+export type { MacroTarget, RecursiveFractalReport } from './algorithms/recursiveFractalSolver';
+export { recursiveFractalPrimitives } from './algorithms/recursiveFractalTools';

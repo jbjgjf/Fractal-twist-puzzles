@@ -3,7 +3,7 @@ import type { PuzzleModel } from '../model/puzzleModel';
 import type { SolverAlgorithm, SolverMove, SolverRunResult } from '../algorithm/types';
 import { emitSolverDebug } from '../debug';
 import { mengerPuzzleModel } from '../model/mengerPuzzleModel';
-import { level2SliceReductionAlgorithm } from './level2SliceReductionSolver';
+import { level2SliceReductionAlgorithm, prepareLevel2SliceReduction } from './level2SliceReductionSolver';
 
 /**
  * Level 2 solver for the `inner-square` move system.
@@ -210,5 +210,6 @@ export const level2InnerSquareCosetAlgorithm: SolverAlgorithm<MengerPuzzleState,
   name: solverName,
   version: solverVersion,
   levelsSupported: [2],
+  async prepare() { await prepareLevel2SliceReduction(); },
   solve,
 };

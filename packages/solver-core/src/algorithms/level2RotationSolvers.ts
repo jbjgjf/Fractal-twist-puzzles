@@ -1,10 +1,11 @@
 import type { MengerPuzzleState } from '@menger/engine';
 import type { SolverAlgorithm, SolverExplanationStep, SolverMove } from '../algorithm/types';
 import { allBlockRotations, applyMatrixToVector } from './blockRotations';
-import { level2CertifiedAlgorithm } from './level2CertifiedSolver';
+import { level2CertifiedAlgorithm, warmLevel2CertifiedSolver } from './level2CertifiedSolver';
 import { progressForCubies, stateKey } from './level1State';
 import { rawReplay, sparseStateOf, type SparsePuzzleState } from './mengerCertifiedReduction';
 import { getCachedSparseGroup, inverseAtom, rotInv, rotMul, type SparseGroup } from './mengerSparseGroup';
+import { recordSearch } from '../searchMetrics';
 
 const geometryCache = new WeakMap<SparseGroup, {
   rotatedSites: number[][];
@@ -68,10 +69,12 @@ const selectTarget = (state: SparsePuzzleState, rotatedSites: number[][]): numbe
       best = score;
     }
   }
+  // Scores every completed orientation as a candidate goal.
+  recordSearch(rotatedSites.length, rotatedSites.length);
   return target;
 };
 
-const findShortSolution = (group: SparseGroup, input: SparsePuzzleState): SolverMove[] | undefined => {
+const ensureNeighbors = (group: SparseGroup) => {
   const geometry = geometryFor(group);
   const { rotatedSites, solved } = geometry;
   // One layer from each end gives an exact radius of two in the quotient.
@@ -82,18 +85,27 @@ const findShortSolution = (group: SparseGroup, input: SparsePuzzleState): Solver
       if (!neighbors.has(key)) neighbors.set(key, inverseAtom(group, atom).move);
     }
     geometry.neighbors = neighbors;
+    recordSearch(neighbors.size, group.atoms.length);
   }
-  const direct = geometry.neighbors.get(quotientKey(input, rotatedSites));
-  if (direct) return [direct];
+  return geometry as typeof geometry & { neighbors: Map<string, SolverMove> };
+};
 
-  const visited = new Set<string>();
+const findShortSolution = (group: SparseGroup, input: SparsePuzzleState): SolverMove[] | undefined => {
+  const geometry = ensureNeighbors(group);
+  const { rotatedSites } = geometry;
+  const direct = geometry.neighbors.get(quotientKey(input, rotatedSites));
+  if (direct) { recordSearch(1, 0); return [direct]; }
+
+  const visited = new Set<string>(); let evaluated = 0;
   for (const atom of group.atoms) {
+    evaluated++;
     const key = quotientKey(rawReplay(group, input, [atom]).state, rotatedSites);
     if (visited.has(key)) continue;
     visited.add(key);
     const finish = geometry.neighbors.get(key);
-    if (finish) return [atom.move, finish];
+    if (finish) { recordSearch(visited.size, evaluated); return [atom.move, finish]; }
   }
+  recordSearch(visited.size, evaluated);
   return undefined;
 };
 
@@ -104,6 +116,15 @@ const createSolver = (search: boolean): SolverAlgorithm<MengerPuzzleState, Solve
   levelsSupported: [2],
   moveSystemsSupported: ['standard', 'inner-square'],
   completeIn: ['standard', 'inner-square'],
+  // Accepts any of the 24 whole-cube rotations of the solved state.
+  goal: 'any-orientation',
+  // Goal scoring, quotient frontiers and the certified reduction all record their effort.
+  searchMetricsIn: ['standard', 'inner-square'],
+  async prepare(_model, _level, moveSystem) {
+    const group = getCachedSparseGroup(2, moveSystem);
+    if (search) ensureNeighbors(group); else geometryFor(group);
+    warmLevel2CertifiedSolver(moveSystem);
+  },
   async solve(model, state) {
     const started = performance.now();
     const progress = progressForCubies(state.cubies);

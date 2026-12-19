@@ -3,6 +3,7 @@ import type { Vector3Tuple } from 'three';
 import { allBlockRotations, applyMatrixToVector } from './blockRotations';
 import { sparseStateOf, type SparsePuzzleState } from './mengerCertifiedReduction';
 import { getCachedSparseGroup, type SparseAtom, type SparseGroup } from './mengerSparseGroup';
+import { recordSearch } from '../searchMetrics';
 
 /** Balanced ternary p = 3b + o, o in {-1,0,1}^3. */
 export const leafBlockOf = (p: Vector3Tuple): Vector3Tuple => p.map(v => Math.floor((v + 1) / 3)) as Vector3Tuple;
@@ -97,6 +98,12 @@ export interface BlockSearchResult {
 /** Candidate evaluation visits only home blocks touched by the atom. It does not
  * build an N-by-N compatibility table or clone an N-cell state per candidate. */
 export function searchMengerBlockRestoration(group: SparseGroup, input: SparsePuzzleState, options: BlockSearchOptions = {}): BlockSearchResult {
+  const result = beamSearch(group, input, options);
+  // States: scored child states. Candidates: block agreements evaluated for them.
+  recordSearch(result.expanded, result.blockEvaluations);
+  return result;
+}
+function beamSearch(group: SparseGroup, input: SparsePuzzleState, options: BlockSearchOptions): BlockSearchResult {
   const geometry = blockGeometry(group);
   const agreements = geometry.agreements(input.siteOf);
   const initialDefect = group.N - agreements.reduce((a, b) => a + b, 0);

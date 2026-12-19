@@ -1,5 +1,6 @@
 import { actionOver, inverseAtom, inverseWord, type SparseAtom, type SparseGroup, type SparseAction } from './mengerSparseGroup';
 import { MengerPairTransport } from './mengerPairTransport';
+import { recordSearch } from '../searchMetrics';
 
 /** On-demand bidirectional BFS. No m² dense table and no empirical depth/node
  * cutoff. Exhausting either finite frontier is an explicit connectivity error. */
@@ -8,25 +9,26 @@ export function pairSetup(group: SparseGroup, from: readonly number[], to: reado
   const targets=(typeof to[0]==='number'?[to]:to) as readonly (readonly number[])[];
   const goals=compiledGoals??new Set(targets.map(encode));
   const start=encode(from);
-  if(goals.has(start))return {word:[],visited:1,target:[...from]};
+  if(goals.has(start)){recordSearch(1,0);return {word:[],visited:1,target:[...from]};}
   type Link={parent:number;atom:number};
   const forward=new Map<number,Link>([[start,{parent:-1,atom:-1}]]);
   // Root membership is shared, not copied once per placement.
   const backward=new Map<number,Link>();
-  let f=[start],b=[...goals],meet:number|undefined;
+  let f=[start],b=[...goals],meet:number|undefined;let evaluated=0;
   while(f.length&&b.length&&meet===undefined){
     const goForward=f.length<=b.length;const own=goForward?forward:backward;
     const next:number[]=[];
     outer:for(const key of goForward?f:b){
       const x=Math.floor(key/N),y=key%N;
       const incident=new Set([...group.atomsAt[x]!,...group.atomsAt[y]!]);
-      for(const gi of incident){const a=group.atoms[gi]!;const nx=a.map.get(x)??x,ny=a.map.get(y)??y;const k=nx*N+ny;
+      for(const gi of incident){evaluated++;const a=group.atoms[gi]!;const nx=a.map.get(x)??x,ny=a.map.get(y)??y;const k=nx*N+ny;
         if(own.has(k)||(!goForward&&goals.has(k)))continue;own.set(k,{parent:key,atom:gi});next.push(k);
         if(goForward?(backward.has(k)||goals.has(k)):forward.has(k)){meet=k;break outer;}
       }
     }
     if(goForward)f=next;else b=next;
   }
+  recordSearch(forward.size+backward.size,evaluated);
   if(meet===undefined)throw new Error('Ordered-pair transport graph is disconnected');
   const left:SparseAtom[]=[];let k=meet;
   while(forward.get(k)!.parent!==-1){const link=forward.get(k)!;left.push(group.atoms[link.atom]!);k=link.parent;}
@@ -44,14 +46,15 @@ class AnchorTree {
   readonly root:number;
   constructor(readonly group:SparseGroup,readonly bases:Array<{support:number[];word:SparseAtom[]}>){
     this.root=bases[0]!.support[0]!;this.parent=new Int32Array(group.N).fill(-2);this.generator=new Int32Array(group.N).fill(-1);this.second=new Int32Array(group.N);
-    this.parent[this.root]=-1;this.supportAt.set(this.root,bases.map(b=>b.support));const queue=[this.root];
+    this.parent[this.root]=-1;this.supportAt.set(this.root,bases.map(b=>b.support));const queue=[this.root];let evaluated=0;
     for(let head=0;head<queue.length;head++){
       const s=queue[head]!,supports=this.supportAt.get(s)!;
       const pair=supports[0]!.slice(0,2);this.targets.push(pair);this.goals.add(pair[0]!*group.N+pair[1]!);this.second[s]=pair[1]!;
-      for(const gi of group.atomsAt[s]!){const atom=group.atoms[gi]!,to=atom.map.get(s)??s;if(this.parent[to]!==-2)continue;
+      for(const gi of group.atomsAt[s]!){evaluated++;const atom=group.atoms[gi]!,to=atom.map.get(s)??s;if(this.parent[to]!==-2)continue;
         this.parent[to]=s;this.generator[to]=gi;this.supportAt.set(to,supports.map(p=>p.map(t=>atom.map.get(t)??t)));queue.push(to);
       }
     }
+    recordSearch(queue.length,evaluated);
     if(queue.length!==group.orbits[group.orbitOf[this.root]!]!.length)throw new Error('Single-point anchor tree is incomplete');
   }
   wordAt(first:number,index:number):SparseAtom[]{

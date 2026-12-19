@@ -63,6 +63,8 @@ export interface SolverRunResult {
   notes: string;
 }
 
+export type SolverGoal = 'exact' | 'any-orientation';
+
 /**
  * The contract every solver implementation registers under. An algorithm is
  * given a `PuzzleModel` plus a concrete state and must return a structured
@@ -89,6 +91,25 @@ export interface SolverAlgorithm<TState = unknown, TMove = unknown> {
    * only complete algorithms; the CLI still runs every registered one.
    */
   readonly completeIn?: readonly MoveSystem[];
+  /**
+   * The solved condition the solver reaches. `exact` (the default): every cell
+   * home with identity orientation. `any-orientation`: every cell in the
+   * same one of the 24 whole-cube rotations of the solved state. Results for
+   * different goals solve different problems and are never ranked together.
+   */
+  readonly goal?: SolverGoal;
+  /**
+   * Move systems in which every search the solver runs is counted by
+   * `recordSearch` (searchMetrics.ts). Elsewhere its search effort is
+   * reported as unavailable, not as zero.
+   */
+  readonly searchMetricsIn?: readonly MoveSystem[];
+  /**
+   * Optional explicit preparation: builds the libraries, tables and caches a
+   * later `solve` would otherwise build on first use, without solving
+   * anything. Harnesses time it as the solver's initial preparation.
+   */
+  prepare?(model: PuzzleModel<TState, TMove>, level: number, moveSystem: MoveSystem): Promise<void>;
   solve(model: PuzzleModel<TState, TMove>, state: TState): Promise<SolverRunResult>;
   /**
    * Optional: the move generator set this algorithm is designed to invert.

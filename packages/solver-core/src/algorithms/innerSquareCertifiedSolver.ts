@@ -31,6 +31,10 @@ export const createInnerSquareCertifiedAlgorithm=(level:3|4):SolverAlgorithm<Men
  moveSystemsSupported:['inner-square'],
  // Constructive proof: docs/proofs/inner-square-completeness.md.
  completeIn:['inner-square'],
+ // Pair tables, pair searches and color-pair tables all record their effort.
+ searchMetricsIn:['inner-square'],
+ // Both groups and the joint signature basis; transport tables stay lazy per orbit.
+ async prepare(){getInnerSignature(getCachedSparseGroup(level,'inner-square'));getCachedSparseGroup(level);},
  id:`level${level}-inner-square-certified`,name:`Level ${level} complete inner-square reduction`,version:'0.1.0',levelsSupported:[level],
  async solve(model,state):Promise<SolverRunResult>{
   const start=performance.now();const input_state={level:state.level,cubieCount:state.cubies.length,stateKey:stateKey(state.cubies,false),progress:progressForCubies(state.cubies)};

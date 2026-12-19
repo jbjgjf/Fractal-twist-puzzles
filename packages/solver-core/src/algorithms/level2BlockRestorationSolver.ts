@@ -3,10 +3,10 @@ import type { SolverAlgorithm, SolverMove } from '../algorithm/types';
 import type { PuzzleModel } from '../model/puzzleModel';
 import { allBlockRotations, applyMatrixToVector } from './blockRotations';
 import { createSparseGroup, getCachedSparseGroup, type SparseGroup, type SparseAtom } from './mengerSparseGroup';
-import { level2BlockQuotientAlgorithm } from './level2BlockQuotientSolver';
-import { level2CertifiedAlgorithm } from './level2CertifiedSolver';
+import { level2BlockQuotientAlgorithm, prepareLevel2BlockQuotient } from './level2BlockQuotientSolver';
+import { level2CertifiedAlgorithm, warmLevel2CertifiedSolver } from './level2CertifiedSolver';
 import { sparseStateOf } from './mengerCertifiedReduction';
-import { searchMengerBlockRestoration } from './mengerBlockRestoration';
+import { blockGeometry, restorationDistanceBound, searchMengerBlockRestoration } from './mengerBlockRestoration';
 import { progressForCubies, stateKey } from './level1State';
 
 const block = (p: readonly number[]) => p.map(v => Math.floor((v + 4) / 3) - 1);
@@ -148,6 +148,13 @@ export const level2BlockRestorationAlgorithm: SolverAlgorithm<MengerPuzzleState,
   completeIn: ['standard', 'inner-square'],
   id: 'level2-block-restoration', name: 'Level 2 block restoration with certified completion',
   version: '0.1.0', levelsSupported: [2],
+  /** Restoration library or block geometry, the block-quotient fast path and the certified completion. */
+  async prepare(_model, _level, moveSystem) {
+    if (moveSystem === 'inner-square') { const group = getCachedSparseGroup(2, 'inner-square'); blockGeometry(group); restorationDistanceBound(group); }
+    else cached ??= buildLibrary();
+    await prepareLevel2BlockQuotient();
+    warmLevel2CertifiedSolver(moveSystem);
+  },
   async solve(model: PuzzleModel<MengerPuzzleState, SolverMove>, state: MengerPuzzleState) {
     const start = performance.now();
     let search: RestorationSearch | undefined;

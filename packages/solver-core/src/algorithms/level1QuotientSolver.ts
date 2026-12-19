@@ -4,6 +4,7 @@ import {
   applyTwistToCubies,
   cloneCubies,
   createExtensionMove,
+  createMengerPuzzleState,
   createMove,
   cubieNaturalAxis,
   generateMenger,
@@ -26,6 +27,7 @@ import { cube3x3x3 } from 'cubing/puzzles';
 import { experimentalSolve3x3x3IgnoringCenters } from 'cubing/search';
 import { KPattern, type KPuzzle, type KPatternData } from 'cubing/kpuzzle';
 import { emitSolverDebug, withTimeout } from '../debug';
+import { recordSearch } from '../searchMetrics';
 
 const solverId = 'level1-quotient';
 const solverName = 'level-1-state-normalizer';
@@ -512,6 +514,7 @@ const solveFramePhase = (
   );
   const visited = new Map<string, number>([[startKey, 0]]);
   let expanded = 0;
+  let evaluated = 0;
 
   frontier.push({
     state: startState,
@@ -526,6 +529,7 @@ const solveFramePhase = (
 
   while (frontier.size > 0 && expanded < frameSearchNodeBudget) {
     if (performance.now() - start > frameSearchRuntimeBudgetMs) {
+      recordSearch(expanded, evaluated);
       return {
         cubies: inputState.cubies,
         moves: [],
@@ -547,6 +551,7 @@ const solveFramePhase = (
         reason: 'The selected sequence minimizes the deterministic search priority among explored candidates.',
         progress: progressForCubies(node.state.cubies),
       });
+      recordSearch(expanded, evaluated);
       return { cubies: node.state.cubies, moves: node.moves, success: true, notes: 'Frame quotient solved.', expanded };
     }
 
@@ -554,6 +559,7 @@ const solveFramePhase = (
 
     for (const candidate of frameMoves) {
       if (shouldSkipFrameMove(node, candidate, inputState.frameById)) continue;
+      evaluated += 1;
 
       const childState = model.applyMove(node.state, candidate);
       const childKey = stateKey(childState.cubies, true);
@@ -582,6 +588,7 @@ const solveFramePhase = (
     }
   }
 
+  recordSearch(expanded, evaluated);
   return {
     cubies: inputState.cubies,
     moves: [],
@@ -804,7 +811,22 @@ export const level1QuotientAlgorithm: SolverAlgorithm<MengerPuzzleState, SolverM
   name: solverName,
   version: solverVersion,
   levelsSupported: [1],
+  // Calibrates the cubing frame solver; its own search is not counted (searchMetricsIn omitted).
+  async prepare() { await prepareLevel1Calibration(); },
   solve,
+};
+
+let cubingSearchWarm: Promise<unknown> | null = null;
+
+/**
+ * Awaitable form of the one-time work the first solve otherwise runs: the
+ * cubing calibration, and cubing's 3x3x3 search, whose code and tables load
+ * on its first call (warmed here on a fixed two-move pattern).
+ */
+export const prepareLevel1Calibration = async (): Promise<void> => {
+  const calibration = await ensureCubingCalibration(createMengerPuzzleState(1));
+  cubingSearchWarm ??= experimentalSolve3x3x3IgnoringCenters(calibration.kpuzzle.defaultPattern().applyAlg('R U'));
+  await cubingSearchWarm;
 };
 
 export const warmLevel1Solver = (puzzle: MengerPuzzleState) => {

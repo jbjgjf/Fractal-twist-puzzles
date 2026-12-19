@@ -19,7 +19,7 @@ import {
   stateKey,
   vectorKey,
 } from './level1State';
-import { level1QuotientAlgorithm, warmLevel1Solver } from './level1QuotientSolver';
+import { level1QuotientAlgorithm, prepareLevel1Calibration, warmLevel1Solver } from './level1QuotientSolver';
 import { allBlockRotations, applyMatrixToVector } from './blockRotations';
 import { emitSolverDebug } from '../debug';
 
@@ -486,6 +486,9 @@ export const level2BlockQuotientAlgorithm: SolverAlgorithm<MengerPuzzleState, So
 };
 
 /** Pre-warms the shared cubing calibration used by the macro Level 1 solve. */
+/** Awaitable preparation of the macro Level 1 calibration. */
+export const prepareLevel2BlockQuotient = (): Promise<void> => prepareLevel1Calibration();
+
 export const warmLevel2Solver = (puzzle: MengerPuzzleState) => {
   if (puzzle.level !== 2) return;
   warmLevel1Solver(createMengerPuzzleState(1));

@@ -1,4 +1,5 @@
 import { KIND_FRAME, geoContains, geoDest, geoSites, type GeoGroup } from './mengerGeoGroup';
+import { recordSearch } from '../searchMetrics';
 
 /** Site -> containing non-frame targets (CSR), plus the 3*scales frames of a site. */
 export interface GeoIncidence { off: Int32Array; tgt: Int32Array; frameBase: Int32Array; scales: number[] }
@@ -71,7 +72,7 @@ export const geoSiteTree = (
   };
   const done = new Set<number>(); const order: number[] = [];
   parent[root] = root; atom[root] = -1; depth[root] = 0; cost.set(root, 0); push(0, root);
-  let maxDepth = 0;
+  let maxDepth = 0; let relaxations = 0;
   while (heapCost.length) {
     const [c, s] = pop();
     if (done.has(s) || c > cost.get(s)!) continue;
@@ -80,6 +81,7 @@ export const geoSiteTree = (
       const w = 1 + g.len[t]! / GEO_COST_UNIT;
       for (let k = 0; k < 3; k++) {
         if (!((g.mask[t]! >> k) & 1)) continue;
+        relaxations++;
         const d = geoDest(g, t, k, s);
         if (done.has(d)) continue;
         const nc = c + w; const old = cost.get(d);
@@ -89,5 +91,6 @@ export const geoSiteTree = (
       }
     });
   }
+  recordSearch(order.length, relaxations);
   return { reached: order.length, maxDepth, sites: order };
 };

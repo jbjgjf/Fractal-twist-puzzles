@@ -6,7 +6,7 @@ import { allBlockRotations } from './blockRotations';
 import { level2BlockRestorationAlgorithm, shortenLevel2Word } from './level2BlockRestorationSolver';
 import { level3SliceReductionAlgorithm } from './level3SliceReductionSolver';
 import { level4SliceReductionAlgorithm, primeLevel4StateLegality } from './level4SliceReductionSolver';
-import { blockGeometry, searchMengerBlockRestoration, type BlockSearchOptions } from './mengerBlockRestoration';
+import { blockGeometry, restorationDistanceBound, searchMengerBlockRestoration, type BlockSearchOptions } from './mengerBlockRestoration';
 import { rawReplay, sparseStateOf, type SparsePuzzleState } from './mengerCertifiedReduction';
 import { getCachedSparseGroup, rotMul, type SparseAtom, type SparseGroup } from './mengerSparseGroup';
 import { progressForCubies, stateKey } from './level1State';
@@ -90,6 +90,13 @@ export function createHigherBlockRestorationAlgorithm(level: 3 | 4, options: Blo
     completeIn: ['standard', 'inner-square'],
     id: `level${level}-block-restoration`, name: `Level ${level} hierarchical block restoration`, version: '0.1.0', levelsSupported: [level],
     scrambleMovePool(model,state) { return (state.moveSystem === 'inner-square' ? createInnerSquareCertifiedAlgorithm(level) : fallback).scrambleMovePool!(model,state); },
+    /** Block geometry and bounds, both groups, the completion solver and the macro solver. */
+    async prepare(model, _level, moveSystem) {
+      const group = getCachedSparseGroup(level, moveSystem);
+      blockGeometry(group); restorationDistanceBound(group); getCachedSparseGroup(level - 1, moveSystem);
+      await (moveSystem === 'inner-square' ? createInnerSquareCertifiedAlgorithm(level) : fallback).prepare?.(model, level, moveSystem);
+      await (level === 3 ? level2BlockRestorationAlgorithm : level3BlockRestorationAlgorithm).prepare?.(model, level - 1, moveSystem);
+    },
     async solve(model: PuzzleModel<MengerPuzzleState, SolverMove>, input: MengerPuzzleState): Promise<SolverRunResult> {
       const start = performance.now();
       if (input.level !== level) return fallback.solve(model, input);

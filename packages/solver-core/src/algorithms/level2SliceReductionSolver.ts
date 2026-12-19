@@ -13,8 +13,9 @@ import type { SolverAlgorithm, SolverExplanationStep, SolverMove, SolverRunResul
 import type { PuzzleModel } from '../model/puzzleModel';
 import { isExactlySolved, progressForCubies, progressSummary, stateKey } from './level1State';
 import { level2BlockQuotientAlgorithm } from './level2BlockQuotientSolver';
-import { level2CertifiedAlgorithm } from './level2CertifiedSolver';
+import { level2CertifiedAlgorithm, warmLevel2CertifiedSolver } from './level2CertifiedSolver';
 import { emitSolverDebug } from '../debug';
+import { prepareLevel2BlockQuotient } from './level2BlockQuotientSolver';
 
 const solverId = 'level2-slice-reduction';
 const solverName = 'level-2-slice-reduction-commutator';
@@ -1535,6 +1536,14 @@ export const level2SliceReductionAlgorithm: SolverAlgorithm<MengerPuzzleState, S
   name: solverName,
   version: solverVersion,
   levelsSupported: [2],
+  async prepare() { await prepareLevel2SliceReduction(); },
   solve,
   scrambleMovePool,
+};
+
+/** Tool library, block-quotient fast path and certified fallback, built ahead of the first solve. */
+export const prepareLevel2SliceReduction = async (): Promise<void> => {
+  warmLevel2SliceReductionSolver();
+  await prepareLevel2BlockQuotient();
+  warmLevel2CertifiedSolver('standard');
 };

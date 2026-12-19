@@ -14,7 +14,7 @@ import {
 import type { SolverAlgorithm, SolverExplanationStep, SolverMove, SolverRunResult } from '../algorithm/types';
 import type { PuzzleModel } from '../model/puzzleModel';
 import { isExactlySolved, progressForCubies, progressSummary, stateKey } from './level1State';
-import { level3BlockQuotientAlgorithm } from './level3BlockQuotientSolver';
+import { level3BlockQuotientAlgorithm, warmLevel3BlockQuotientSolver } from './level3BlockQuotientSolver';
 import { level3D4Orbit, level3D4TwisterWords, level3PureToolWords } from './level3SliceReductionToolData';
 import { level3C3TwisterWords, level3D4FlipPairWord, level3ThreeCycleWords } from './level3SliceReductionCertifiedData';
 import { emitSolverDebug } from '../debug';
@@ -1668,6 +1668,7 @@ export const level3SliceReductionAlgorithm: SolverAlgorithm<MengerPuzzleState, S
   name: solverName,
   version: solverVersion,
   levelsSupported: [3],
+  async prepare() { warmLevel3SliceReductionSolver(); warmLevel3BlockQuotientSolver(); },
   solve,
   scrambleMovePool,
 };

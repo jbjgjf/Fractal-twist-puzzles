@@ -1,4 +1,5 @@
 import { actionOver, inverseAtom, inverseWord, orbitAlphabet, type SparseAction, type SparseAtom, type SparseGroup } from './mengerSparseGroup';
+import { recordSearch } from '../searchMetrics';
 
 interface Root { tuple: number[]; word: SparseAtom[]; support: number[] }
 
@@ -87,7 +88,7 @@ export class MengerPairTransport {
     const at: number[][] = Array.from({ length: this.m }, () => []);
     permutations.forEach((p, gi) => { p.forEach((to, s) => { if (s !== to) at[s]!.push(gi); }); });
     const stamps = new Int32Array(this.alphabet.length);
-    let stamp = 0; let head = 0; let distance = 0;
+    let stamp = 0; let head = 0; let distance = 0; let evaluated = 0;
     while (head < tail) {
       const end = tail;
       for (; head < end; head++) {
@@ -95,7 +96,7 @@ export class MengerPairTransport {
         stamp++;
         for (const point of [x, y]) for (const gi of at[point]!) {
           if (stamps[gi] === stamp) continue;
-          stamps[gi] = stamp;
+          stamps[gi] = stamp; evaluated++;
           const p = inverses[gi]!;
           const prior = p[x]! * this.m + p[y]!;
           if (this.next[prior] !== -2) continue;
@@ -105,6 +106,7 @@ export class MengerPairTransport {
       }
       if (tail > end) distance++;
     }
+    recordSearch(tail, evaluated);
     if (tail !== this.m * (this.m - 1)) throw new Error(`Orbit ${orbit}: ordered-pair graph is disconnected`);
     this.visitedStates = tail; this.maxDistance = distance;
   }

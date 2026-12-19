@@ -132,6 +132,10 @@ export const level5InnerSquareCertifiedAlgorithm: SolverAlgorithm<MengerPuzzleSt
   moveSystemsSupported: ['inner-square'],
   // Constructive proof and certificate: docs/proofs/inner-square-level5.md.
   completeIn: ['inner-square'],
+  // Its only searches are the stabilizer-chain trees, which record their effort.
+  searchMetricsIn: ['inner-square'],
+  /** Catalog, group, orbits, incidence, signature basis and tools; chain trees stay lazy per orbit. */
+  async prepare() { await prepareLevel5(); },
   async solve(model, state): Promise<SolverRunResult> {
     const start = performance.now();
     const cubieCount = isGeoPuzzleState(state) ? state.siteOf.length : state.cubies.length;

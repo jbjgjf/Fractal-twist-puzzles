@@ -87,4 +87,7 @@ export const level4SliceReductionAlgorithm: SolverAlgorithm<MengerPuzzleState, S
   id, name, version, levelsSupported: [4], solve, scrambleMovePool,
   // Proved in docs/proofs/level4-completeness.md.
   completeIn: ['standard'],
+  // Every search is a pair BFS table, which records its effort.
+  searchMetricsIn: ['standard'],
+  async prepare() { warmLevel4SliceReductionSolver(); },
 };

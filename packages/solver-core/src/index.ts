@@ -10,6 +10,7 @@ export { createMengerPuzzleModel, innerSquareMengerPuzzleModel, mengerPuzzleMode
 export type {
   SolverAlgorithm,
   SolverExplanationStep,
+  SolverGoal,
   SolverInputState,
   SolverMove,
   SolverProgress,
@@ -27,6 +28,8 @@ export { level3BlockQuotientAlgorithm, warmLevel3BlockQuotientSolver } from './a
 export { level3SliceReductionAlgorithm, warmLevel3SliceReductionSolver } from './algorithms/level3SliceReductionSolver';
 export { level4SliceReductionAlgorithm, warmLevel4SliceReductionSolver } from './algorithms/level4SliceReductionSolver';
 export { onSolverDebug, emitSolverDebug } from './debug';
+export { readSearchCounters, recordSearch, searchCountersSince } from './searchMetrics';
+export type { SearchCounters } from './searchMetrics';
 export type { SolverDebugEvent } from './debug';
 
 export type { BenchmarkRunContext } from './benchmark/recordFromRun';

@@ -6,6 +6,7 @@ import { emitSolverDebug } from '../debug';
 import { createMengerPuzzleModel } from '../model/mengerPuzzleModel';
 import { stateKey } from './level1State';
 import { pairToolWords, threeCycleWords } from './level2CertifiedTools';
+import { recordSearch } from '../searchMetrics';
 
 /**
  * `level2-certified`: the Level 2 solver whose completeness is proved in
@@ -222,6 +223,7 @@ const buildLibrary = (system: MoveSystem): Library => {
         queue.push(nextSite * 24 + nextTurn);
       }
     }
+    recordSearch(queue.length, queue.length * atoms.length);
     freedoms.push(Array.from({ length: 24 }, (_, turn) => turn).filter((turn) => admissible[base * 24 + turn]));
   }
 
@@ -370,6 +372,7 @@ const searchTuples = (lib: Library, orbit: OrbitData, from: number[]): { parent:
       queue[tail++] = next;
     }
   }
+  recordSearch(tail, tail * localPerms.length);
   const expected = k === 3 ? n * (n - 1) * (n - 2) : n * (n - 1);
   if (tail !== expected) throw new Error(`${solverId}: tuple search reached ${tail} of ${expected} ordered ${k}-tuples`);
   return { parent, via };
@@ -387,9 +390,18 @@ const conjugatorTo = (orbit: OrbitData, table: { parent: Int32Array; via: Int16A
   return reversed.reverse();
 };
 
-/** Builds the solver's library for a system ahead of time (also checks every tool). */
+/**
+ * Builds the solver's library for a system ahead of time (also checks every
+ * tool), including the conjugator tables a solve would otherwise build for
+ * each orbit on first use.
+ */
 export const warmLevel2CertifiedSolver = (system: MoveSystem = 'standard'): void => {
-  libraryFor(system);
+  const lib = libraryFor(system);
+  for (const orbit of lib.orbits) {
+    orbit.triples ??= searchTuples(lib, orbit, orbit.threeCycle.from);
+    // Same condition as the orientation phase of a solve.
+    if (orbit.pairTool && orbit.freedom.length !== 1) orbit.pairs ??= searchTuples(lib, orbit, orbit.pairTool.from);
+  }
 };
 
 // ------------------------------------------------------------ solving
@@ -638,9 +650,12 @@ export const level2CertifiedAlgorithm: SolverAlgorithm<MengerPuzzleState, Solver
   moveSystemsSupported: ['standard', 'inner-square'],
   // Proved in docs/proofs/level2-completeness.tex for both systems.
   completeIn: ['standard', 'inner-square'],
+  // Tuple and orientation searches all record their effort.
+  searchMetricsIn: ['standard', 'inner-square'],
   id: solverId,
   name: solverName,
   version: solverVersion,
   levelsSupported: [2],
+  async prepare(_model, _level, moveSystem) { warmLevel2CertifiedSolver(moveSystem); },
   solve,
 };

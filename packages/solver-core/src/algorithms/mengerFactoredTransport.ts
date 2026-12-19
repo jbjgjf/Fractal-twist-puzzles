@@ -1,6 +1,7 @@
 import {fullAction,inverseAtom,inverseWord,actionOver,type SparseAtom,type SparseGroup,type SparseAction} from './mengerSparseGroup';
 import {MengerPairTransport} from './mengerPairTransport';
 import {pairSetup} from './mengerSparsePairTransport';
+import {recordSearch} from '../searchMetrics';
 import type {InnerSquareData} from './mengerInnerSquareReduction';
 interface Fiber {color:number;points:number[]}
 interface Migration {atom:number;fibers:Map<number,Fiber[]>}
@@ -38,13 +39,14 @@ export class FiberPairTable {
   const queue=new Int32Array(c*c),distance=new Int32Array(c*c);let head=0,tail=0;
   if(target){const k=this.local.get(old.orbitOf[target[0]!]!)!*c+this.local.get(old.orbitOf[target[1]!]!)!;queue[tail++]=k;this.next[k]=-1;}
   else for(let i=0;i<c;i++){const k=i*c+i;queue[tail++]=k;this.next[k]=-1;}
-  const m=migrations(group,old);
+  const m=migrations(group,old);let evaluated=0;
   while(head<tail){const key=queue[head++]!,A=this.colors[Math.floor(key/c)]!,B=this.colors[key%c]!;
    for(const ri of new Set([...m.at[A]!,...m.at[B]!])){
     const row=m.records[ri]!,g=group.atoms[row.atom]!;
     const left=row.fibers.get(A)??[{color:A,points:old.orbits[A]!.slice(0,2)}];
     const right=row.fibers.get(B)??[{color:B,points:old.orbits[B]!.slice(0,2)}];
     for(const x of left)for(const y of right){
+     evaluated++;
      const C=this.local.get(x.color),D=this.local.get(y.color);if(C===undefined||D===undefined)throw new Error('Migration leaves expanded orbit');
      const dest=C*c+D;if(this.next[dest]!==-2)continue;
      const p=x.points[0]!,q=y.points[0]===p?y.points[1]:y.points[0];if(q===undefined)continue;
@@ -52,6 +54,7 @@ export class FiberPairTable {
     }
    }
   }
+  recordSearch(tail,evaluated);
   if(tail!==c*c)throw new Error(`Incomplete old-fiber pair graph: ${tail}/${c*c}`);this.visitedStates=tail;
   let max=0;
   for(let key=0;key<c*c;key++){max=Math.max(max,distance[key]!);const next=this.next[key]!;if(next===-1)continue;

@@ -289,7 +289,7 @@ export default function TradeoffChart({ algorithmIds, runs, seedCount }: Props) 
                     <span className="mr-1.5 inline-block h-2 w-2 rounded-full align-middle" style={{ background: s.color }} />
                     {s.algorithmId}
                   </td>
-                  <td className="py-1">{s.solved}/{seedCount}{s.failed > 0 ? ` (${s.failed} failed)` : ''}</td>
+                  <td className="py-1">{s.solved}/{seedCount}{s.failed > 0 ? ` (${s.failed} not solved; see the ranking)` : ''}</td>
                   <td className="py-1">{s.solved ? formatMs(s.medianMs) : '—'}</td>
                   <td className="py-1">{s.solved ? formatMoves(s.medianMoves) : '—'}</td>
                   <td className="py-1">{s.solved ? formatMoves(s.meanMoves) : '—'}</td>

@@ -7,23 +7,11 @@ export interface SerializedCubieState {
   orientation: [number, number, number, number];
 }
 
-/**
- * A moves-vs-compute comparison: every listed solver solves the identical
- * scramble of every seed, so their points on the trade-off chart are paired.
- */
-export interface CompareSpec {
-  level: number;
-  algorithmIds: string[];
-  /** Whose generator set scrambles the shared inputs (the level's reference solver). */
-  scrambleAlgorithmId: string;
-  seeds: number[];
-  length: number;
-}
-
+/** One solver's prepared solve of one seed, as plotted on the moves × time chart. */
 export interface CompareRun {
   algorithmId: string;
   seed: number;
-  /** Wall-clock time of one `solve` call in the worker, after a warm-up solve. */
+  /** Wall-clock time of one prepared `solve` call in the solver's own worker. */
   wallMs: number;
   moveCount: number;
   success: boolean;
@@ -51,11 +39,6 @@ export type SolverWorkerRequest =
       algorithmId: string;
       moveSystem: MoveSystem;
       spec: BenchmarkRunSpec;
-    }
-  | {
-      kind: 'compare';
-      moveSystem: MoveSystem;
-      spec: CompareSpec;
     };
 
 export type SolverWorkerResponse =
@@ -63,6 +46,4 @@ export type SolverWorkerResponse =
   | { kind: 'scramble-result'; result: { cubies: SerializedCubieState[]; moveCount: number } }
   | { kind: 'solve-result'; result: SolverRunResult }
   | { kind: 'benchmark-result'; result: BenchmarkRunResult }
-  | { kind: 'compare-run'; run: CompareRun }
-  | { kind: 'compare-done' }
   | { kind: 'error'; message: string; stack?: string };

@@ -1,35 +1,22 @@
-import { Quaternion } from 'three';
 import {
   getAlgorithm,
   createMengerPuzzleModel,
-  emitSolverDebug,
   onSolverDebug,
-  prepareLevel5,
   runBenchmark,
   createSeededRng,
   scrambleState,
-  type PuzzleModel,
 } from '@menger/solver-core';
-import { loadMoveSystemData, type Cubie, type MoveSystem } from '@menger/engine';
-import type { CompareSpec, SolverWorkerRequest, SolverWorkerResponse } from './solverWorkerProtocol';
+import type { MoveSystem } from '@menger/engine';
+import type { SolverWorkerRequest, SolverWorkerResponse } from './solverWorkerProtocol';
+import type { PerformanceMessage, PerformanceRequest } from './performance/protocol';
+import { evaluateSolver, generateProblems, memoryApiName } from './performance/workerEvaluation';
+import { restoreCubies } from './performance/inputs';
 
 const send = (message: SolverWorkerResponse): void => self.postMessage(message);
+const sendPerformance = (message: PerformanceMessage): void => self.postMessage(message);
 const maxTransferredPlaybackMoves = 10_000;
 
 onSolverDebug((event) => send({ kind: 'debug', event }));
-
-const restoreCubies = (canonical: Cubie[], serialized: Extract<SolverWorkerRequest, { kind: 'solve' }>['cubies']): Cubie[] => {
-  const byId = new Map(serialized.map((cubie) => [cubie.id, cubie]));
-  return canonical.map((cubie) => {
-    const saved = byId.get(cubie.id);
-    if (!saved) throw new Error(`Worker input is missing cubie ${cubie.id}.`);
-    return {
-      ...cubie,
-      currentPosition: [...saved.currentPosition],
-      orientation: new Quaternion(...saved.orientation),
-    };
-  });
-};
 
 const supportedAlgorithm = (algorithmId: string, moveSystem: MoveSystem) => {
   const algorithm = getAlgorithm(algorithmId);
@@ -40,67 +27,17 @@ const supportedAlgorithm = (algorithmId: string, moveSystem: MoveSystem) => {
   return algorithm;
 };
 
-/**
- * Level 5 inner-square runs on the compact typed-array model: the engine's
- * Cubie state alone needs ~3.4 GB of heap at 3.2M cells. Its move semantics
- * are the engine's (audited in research/inner-square-expanded/level5).
- */
-const modelFor = async (moveSystem: MoveSystem, level: number): Promise<PuzzleModel<any, any>> => {
-  await loadMoveSystemData(moveSystem, level);
-  if (moveSystem === 'inner-square' && level === 5) {
-    return (await prepareLevel5((message) => emitSolverDebug('level5', message))).model;
-  }
-  return createMengerPuzzleModel(moveSystem);
-};
-
-/**
- * Every solver solves the same scrambles, one seed at a time. Each solver
- * first solves the solved cube once, untimed, so one-time library builds and
- * caches are not charged to whichever solver happens to run first. The solver
- * order rotates per seed for the same reason.
- */
-const runComparison = async (moveSystem: MoveSystem, spec: CompareSpec): Promise<void> => {
-  const model = await modelFor(moveSystem, spec.level);
-  const algorithms = spec.algorithmIds.map((id) => supportedAlgorithm(id, moveSystem));
-  const reference = supportedAlgorithm(spec.scrambleAlgorithmId, moveSystem);
-  const solved = model.createState(spec.level);
-
-  for (const algorithm of algorithms) {
-    try {
-      await algorithm.solve(model, model.cloneState(solved));
-    } catch {
-      // A broken solver surfaces as failed timed runs below.
-    }
-  }
-
-  const pool = reference.scrambleMovePool
-    ? (state: typeof solved) => reference.scrambleMovePool!(model, state)
-    : undefined;
-  for (const [seedIndex, seed] of spec.seeds.entries()) {
-    const { state } = scrambleState(model, solved, createSeededRng(seed), spec.length, pool);
-    for (let offset = 0; offset < algorithms.length; offset += 1) {
-      const algorithm = algorithms[(seedIndex + offset) % algorithms.length]!;
-      const input = model.cloneState(state);
-      const started = performance.now();
-      let run: { success: boolean; moveCount: number; notes: string };
-      try {
-        const result = await algorithm.solve(model, input);
-        run = { success: result.success, moveCount: result.success ? result.move_count : 0, notes: result.notes };
-      } catch (cause) {
-        run = { success: false, moveCount: 0, notes: cause instanceof Error ? cause.message : String(cause) };
-      }
-      send({ kind: 'compare-run', run: { algorithmId: algorithm.id, seed, wallMs: performance.now() - started, ...run } });
-    }
-  }
-  send({ kind: 'compare-done' });
-};
-
-self.onmessage = (event: MessageEvent<SolverWorkerRequest>): void => {
+self.onmessage = (event: MessageEvent<SolverWorkerRequest | PerformanceRequest>): void => {
   void (async () => {
     try {
       const request = event.data;
-      if (request.kind === 'compare') {
-        await runComparison(request.moveSystem, request.spec);
+      if (request.kind === 'perf-inputs') {
+        const { problems, scrambleMs } = await generateProblems(request.spec);
+        sendPerformance({ kind: 'perf-inputs-result', problems, scrambleMs, memoryApi: memoryApiName() });
+        return;
+      }
+      if (request.kind === 'perf-evaluate') {
+        await evaluateSolver(request, sendPerformance);
         return;
       }
 
@@ -140,7 +77,11 @@ self.onmessage = (event: MessageEvent<SolverWorkerRequest>): void => {
       });
     } catch (cause) {
       const error = cause instanceof Error ? cause : new Error(String(cause));
-      send({ kind: 'error', message: error.message, stack: error.stack });
+      if (event.data.kind === 'perf-inputs' || event.data.kind === 'perf-evaluate') sendPerformance({ kind: 'perf-error', message: error.message });
+      else send({ kind: 'error', message: error.message, stack: error.stack });
     }
   })();
 };
+
+// The performance runner times worker start-up until this message.
+sendPerformance({ kind: 'perf-ready' });

@@ -1,0 +1,874 @@
+{
+ "system": "inner-square",
+ "level": 2,
+ "length": 20,
+ "seeds": 5,
+ "seconds": 20,
+ "status": "Level 2 · inner-square · scramble length 20 · seeds 1–5 · scrambles from the level2-certified generator set · 5/5 solvers · measured 12/12/2026, 3:03:08 PM with a 120 s phase limit",
+ "frozenSamples": 0,
+ "exceptions": [],
+ "ranking": "Overall ranking\n\nDepends on the weight per move (0.001 s/move) and on N (1). Times are on this device; memory is read with no available API.\n\nGoal: every cell home, identity orientation (ranked separately)\n\nRank\tSolver\tSuccess\tCost / problem\tCold first total\tPreparation\tPrepared solve (median)\tMoves (median)\tSearch per solve (median)\tMemory peak\n1\tlevel2-block-restoration\t5/5 (100%)\t4.34 s\n1.02 s + 133 ms + 3.19 s\nSame success rate as 2 other solver(s); mean cost over the 5 problem(s) all of them solved.\n\t1.19 s\t1.02 s\nprepare() hook\n\t134 ms\t3,309\tnot reported\tnot available\n2\tlevel2-certified\t5/5 (100%)\t4.41 s\n1.14 s + 33 ms + 3.24 s\nSame success rate as 2 other solver(s); mean cost over the 5 problem(s) all of them solved.\n\t1.18 s\t1.14 s\nprepare() hook\n\t34 ms\t3,354\t0 searches · 0 states · 0 candidates\tnot available\n3\tlevel2-inner-square-coset\t5/5 (100%)\t7.7 s\n5.19 s + 670 ms + 1.84 s\nSame success rate as 2 other solver(s); mean cost over the 5 problem(s) all of them solved.\n\t5.87 s\t5.19 s\nprepare() hook\n\t669 ms\t1,979\tnot reported\tnot available\n\nGoal: any of the 24 whole-cube orientations of the solved state (ranked separately)\n\nRank\tSolver\tSuccess\tCost / problem\tCold first total\tPreparation\tPrepared solve (median)\tMoves (median)\tSearch per solve (median)\tMemory peak\n1\tlevel2-rotation-target\t5/5 (100%)\t3.8 s\n953 ms + 54 ms + 2.8 s\nSame success rate as 1 other solver(s); mean cost over the 5 problem(s) all of them solved.\n\t1.03 s\t953 ms\nprepare() hook\n\t51 ms\t2,702\t1 searches · 24 states · 24 candidates\tnot available\n2\tlevel2-rotation-quotient-search\t5/5 (100%)\t4.26 s\n958 ms + 66 ms + 3.24 s\nSame success rate as 1 other solver(s); mean cost over the 5 problem(s) all of them solved.\n\t1.04 s\t958 ms\nprepare() hook\n\t68 ms\t3,354\t1 searches · 522 states · 522 candidates\tnot available\nlevel2-inner-square-coset — phases and trials\nlevel2-certified — phases and trials\nlevel2-rotation-target — phases and trials\nlevel2-rotation-quotient-search — phases and trials\nlevel2-block-restoration — phases and trials",
+ "report": {
+  "version": 1,
+  "spec": {
+   "moveSystem": "inner-square",
+   "level": 2,
+   "algorithmIds": [
+    "level2-inner-square-coset",
+    "level2-certified",
+    "level2-rotation-target",
+    "level2-rotation-quotient-search",
+    "level2-block-restoration"
+   ],
+   "scrambleAlgorithmId": "level2-certified",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "coldSeed": 6,
+   "length": 20,
+   "runOrder": [
+    "level2-inner-square-coset",
+    "level2-certified",
+    "level2-rotation-target",
+    "level2-rotation-quotient-search",
+    "level2-block-restoration"
+   ]
+  },
+  "limits": {
+   "timeLimitMs": 120000,
+   "memoryLimitMb": null
+  },
+  "environment": {
+   "runtime": "browser",
+   "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+   "hardwareConcurrency": 10,
+   "crossOriginIsolated": false,
+   "memoryLimitEnforcement": "checked-after-phase",
+   "memoryApi": "none"
+  },
+  "inputs": [
+   {
+    "seed": 1,
+    "fingerprintHash": "1a8540ebee75b9:12311",
+    "displaced": 192,
+    "ranked": true
+   },
+   {
+    "seed": 2,
+    "fingerprintHash": "12119f38157aff:12460",
+    "displaced": 359,
+    "ranked": true
+   },
+   {
+    "seed": 3,
+    "fingerprintHash": "1427418893f5b4:12400",
+    "displaced": 370,
+    "ranked": true
+   },
+   {
+    "seed": 4,
+    "fingerprintHash": "1528ae8f872b56:12335",
+    "displaced": 256,
+    "ranked": true
+   },
+   {
+    "seed": 5,
+    "fingerprintHash": "15134cf763cdb6:12268",
+    "displaced": 222,
+    "ranked": true
+   },
+   {
+    "seed": 6,
+    "fingerprintHash": "16ee1cfca1f1eb:12366",
+    "displaced": 258,
+    "ranked": false
+   }
+  ],
+  "scrambleMs": 28.100000381469727,
+  "solverOrder": [
+   "level2-inner-square-coset",
+   "level2-certified",
+   "level2-rotation-target",
+   "level2-rotation-quotient-search",
+   "level2-block-restoration"
+  ],
+  "evaluations": [
+   {
+    "algorithmId": "level2-inner-square-coset",
+    "goal": "exact",
+    "workerStartMs": {
+     "status": "measured",
+     "value": 58.5
+    },
+    "setupMs": {
+     "status": "measured",
+     "value": 1.5
+    },
+    "preparation": {
+     "status": "solved",
+     "ms": 5189.5,
+     "method": "hook",
+     "scope": "prepare(): libraries and tables the solver would otherwise build on first use.",
+     "search": {
+      "status": "unavailable",
+      "reason": "Not reported: this solver has search paths the counters do not cover in this move system."
+     },
+     "notes": ""
+    },
+    "coldTotalMs": {
+     "status": "measured",
+     "value": 5872
+    },
+    "trials": [
+     {
+      "seed": 6,
+      "kind": "cold",
+      "status": "solved",
+      "solveMs": 682.3999996185303,
+      "moveCount": 1777,
+      "notes": "",
+      "search": {
+       "status": "unavailable",
+       "reason": "Not reported: this solver has search paths the counters do not cover in this move system."
+      },
+      "memoryAfter": {
+       "status": "unavailable",
+       "reason": "This worker has no memory API (a whole-worker measurement needs cross-origin isolation)."
+      },
+      "afterRestart": false
+     },
+     {
+      "seed": 1,
+      "kind": "prepared",
+      "status": "solved",
+      "solveMs": 669,
+      "moveCount": 1268,
+      "notes": "",
+      "search": {
+       "status": "unavailable",
+       "reason": "Not reported: this solver has search paths the counters do not cover in this move system."
+      },
+      "memoryAfter": {
+       "status": "unavailable",
+       "reason": "This worker has no memory API (a whole-worker measurement needs cross-origin isolation)."
+      },
+      "afterRestart": false
+     },
+     {
+      "seed": 2,
+      "kind": "prepared",
+      "status": "solved",
+      "solveMs": 602.2999992370605,
+      "moveCount": 2014,
+      "notes": "",
+      "search": {
+       "status": "unavailable",
+       "reason": "Not reported: this solver has search paths the counters do not cover in this move system."
+      },
+      "memoryAfter": {
+       "status": "unavailable",
+       "reason": "This worker has no memory API (a whole-worker measurement needs cross-origin isolation)."
+      },
+      "afterRestart": false
+     },
+     {
+      "seed": 3,
+      "kind": "prepared",
+      "status": "solved",
+      "solveMs": 578.0999984741211,
+      "moveCount": 2053,
+      "notes": "",
+      "search": {
+       "status": "unavailable",
+       "reason": "Not reported: this solver has search paths the counters do not cover in this move system."
+      },
+      "memoryAfter": {
+       "status": "unavailable",
+       "reason": "This worker has no memory API (a whole-worker measurement needs cross-origin isolation)."
+      },
+      "afterRestart": false
+     },
+     {
+      "seed": 4,
+      "kind": "prepared",
+      "status": "solved",
+      "solveMs": 749.1999988555908,
+      "moveCount": 1979,
+      "notes": "",
+      "search": {
+       "status": "unavailable",
+       "reason": "Not reported: this solver has search paths the counters do not cover in this move system."
+      },
+      "memoryAfter": {
+       "status": "unavailable",
+       "reason": "This worker has no memory API (a whole-worker measurement needs cross-origin isolation)."
+      },
+      "afterRestart": false
+     },
+     {
+      "seed": 5,
+      "kind": "prepared",
+      "status": "solved",
+      "solveMs": 753,
+      "moveCount": 1908,
+      "notes": "",
+      "search": {
+       "status": "unavailable",
+       "reason": "Not reported: this solver has search paths the counters do not cover in this move system."
+      },
+      "memoryAfter": {
+       "status": "unavailable",
+       "reason": "This worker has no memory API (a whole-worker measurement needs cross-origin isolation)."
+      },
+      "afterRestart": false
+     }
+    ],
+    "memoryPeak": {
+     "status": "unavailable",
+     "reason": "This worker has no memory API (a whole-worker measurement needs cross-origin isolation)."
+    },
+    "restarts": [],
+    "inputsVerified": true
+   },
+   {
+    "algorithmId": "level2-certified",
+    "goal": "exact",
+    "workerStartMs": {
+     "status": "measured",
+     "value": 68.69999885559082
+    },
+    "setupMs": {
+     "status": "measured",
+     "value": 2.299999237060547
+    },
+    "preparation": {
+     "status": "solved",
+     "ms": 1136,
+     "method": "hook",
+     "scope": "prepare(): libraries and tables the solver would otherwise build on first use.",
+     "search": {
+      "status": "measured",
+      "value": {
+       "searches": 25,
+       "statesExamined": 1895080,
+       "candidateEvaluations": 393235056
+      }
+     },
+     "notes": ""
+    },
+    "coldTotalMs": {
+     "status": "measured",
+     "value": 1179.900001525879
+    },
+    "trials": [
+     {
+      "seed": 6,
+      "kind": "cold",
+      "status": "solved",
+      "solveMs": 43.70000076293945,
+      "moveCount": 3410,
+      "notes": "",
+      "search": {
+       "status": "measured",
+       "value": {
+        "searches": 0,
+        "statesExamined": 0,
+        "candidateEvaluations": 0
+       }
+      },
+      "memoryAfter": {
+       "status": "unavailable",
+       "reason": "This worker has no memory API (a whole-worker measurement needs cross-origin isolation)."
+      },
+      "afterRestart": false
+     },
+     {
+      "seed": 1,
+      "kind": "prepared",
+      "status": "solved",
+      "solveMs": 22.899999618530273,
+      "moveCount": 2189,
+      "notes": "",
+      "search": {
+       "status": "measured",
+       "value": {
+        "searches": 0,
+        "statesExamined": 0,
+        "candidateEvaluations": 0
+       }
+      },
+      "memoryAfter": {
+       "status": "unavailable",
+       "reason": "This worker has no memory API (a whole-worker measurement needs cross-origin isolation)."
+      },
+      "afterRestart": false
+     },
+     {
+      "seed": 2,
+      "kind": "prepared",
+      "status": "solved",
+      "solveMs": 39.69999885559082,
+      "moveCount": 3828,
+      "notes": "",
+      "search": {
+       "status": "measured",
+       "value": {
+        "searches": 0,
+        "statesExamined": 0,
+        "candidateEvaluations": 0
+       }
+      },
+      "memoryAfter": {
+       "status": "unavailable",
+       "reason": "This worker has no memory API (a whole-worker measurement needs cross-origin isolation)."
+      },
+      "afterRestart": false
+     },
+     {
+      "seed": 3,
+      "kind": "prepared",
+      "status": "solved",
+      "solveMs": 41.5,
+      "moveCount": 4116,
+      "notes": "",
+      "search": {
+       "status": "measured",
+       "value": {
+        "searches": 0,
+        "statesExamined": 0,
+        "candidateEvaluations": 0
+       }
+      },
+      "memoryAfter": {
+       "status": "unavailable",
+       "reason": "This worker has no memory API (a whole-worker measurement needs cross-origin isolation)."
+      },
+      "afterRestart": false
+     },
+     {
+      "seed": 4,
+      "kind": "prepared",
+      "status": "solved",
+      "solveMs": 33.70000076293945,
+      "moveCount": 3354,
+      "notes": "",
+      "search": {
+       "status": "measured",
+       "value": {
+        "searches": 0,
+        "statesExamined": 0,
+        "candidateEvaluations": 0
+       }
+      },
+      "memoryAfter": {
+       "status": "unavailable",
+       "reason": "This worker has no memory API (a whole-worker measurement needs cross-origin isolation)."
+      },
+      "afterRestart": false
+     },
+     {
+      "seed": 5,
+      "kind": "prepared",
+      "status": "solved",
+      "solveMs": 26.799999237060547,
+      "moveCount": 2702,
+      "notes": "",
+      "search": {
+       "status": "measured",
+       "value": {
+        "searches": 0,
+        "statesExamined": 0,
+        "candidateEvaluations": 0
+       }
+      },
+      "memoryAfter": {
+       "status": "unavailable",
+       "reason": "This worker has no memory API (a whole-worker measurement needs cross-origin isolation)."
+      },
+      "afterRestart": false
+     }
+    ],
+    "memoryPeak": {
+     "status": "unavailable",
+     "reason": "This worker has no memory API (a whole-worker measurement needs cross-origin isolation)."
+    },
+    "restarts": [],
+    "inputsVerified": true
+   },
+   {
+    "algorithmId": "level2-rotation-target",
+    "goal": "any-orientation",
+    "workerStartMs": {
+     "status": "measured",
+     "value": 64.60000038146973
+    },
+    "setupMs": {
+     "status": "measured",
+     "value": 1.4000015258789062
+    },
+    "preparation": {
+     "status": "solved",
+     "ms": 953.3999996185303,
+     "method": "hook",
+     "scope": "prepare(): libraries and tables the solver would otherwise build on first use.",
+     "search": {
+      "status": "measured",
+      "value": {
+       "searches": 25,
+       "statesExamined": 1895080,
+       "candidateEvaluations": 393235056
+      }
+     },
+     "notes": ""
+    },
+    "coldTotalMs": {
+     "status": "measured",
+     "value": 1028.2999992370605
+    },
+    "trials": [
+     {
+      "seed": 6,
+      "kind": "cold",
+      "status": "solved",
+      "solveMs": 74.79999923706055,
+      "moveCount": 3410,
+      "notes": "",
+      "search": {
+       "status": "measured",
+       "value": {
+        "searches": 1,
+        "statesExamined": 24,
+        "candidateEvaluations": 24
+       }
+      },
+      "memoryAfter": {
+       "status": "unavailable",
+       "reason": "This worker has no memory API (a whole-worker measurement needs cross-origin isolation)."
+      },
+      "afterRestart": false
+     },
+     {
+      "seed": 1,
+      "kind": "prepared",
+      "status": "solved",
+      "solveMs": 44.79999923706055,
+      "moveCount": 2189,
+      "notes": "",
+      "search": {
+       "status": "measured",
+       "value": {
+        "searches": 1,
+        "statesExamined": 24,
+        "candidateEvaluations": 24
+       }
+      },
+      "memoryAfter": {
+       "status": "unavailable",
+       "reason": "This worker has no memory API (a whole-worker measurement needs cross-origin isolation)."
+      },
+      "afterRestart": false
+     },
+     {
+      "seed": 2,
+      "kind": "prepared",
+      "status": "solved",
+      "solveMs": 64.29999923706055,
+      "moveCount": 3356,
+      "notes": "",
+      "search": {
+       "status": "measured",
+       "value": {
+        "searches": 1,
+        "statesExamined": 24,
+        "candidateEvaluations": 24
+       }
+      },
+      "memoryAfter": {
+       "status": "unavailable",
+       "reason": "This worker has no memory API (a whole-worker measurement needs cross-origin isolation)."
+      },
+      "afterRestart": false
+     },
+     {
+      "seed": 3,
+      "kind": "prepared",
+      "status": "solved",
+      "solveMs": 47.39999961853027,
+      "moveCount": 2381,
+      "notes": "",
+      "search": {
+       "status": "measured",
+       "value": {
+        "searches": 1,
+        "statesExamined": 24,
+        "candidateEvaluations": 24
+       }
+      },
+      "memoryAfter": {
+       "status": "unavailable",
+       "reason": "This worker has no memory API (a whole-worker measurement needs cross-origin isolation)."
+      },
+      "afterRestart": false
+     },
+     {
+      "seed": 4,
+      "kind": "prepared",
+      "status": "solved",
+      "solveMs": 63.79999923706055,
+      "moveCount": 3354,
+      "notes": "",
+      "search": {
+       "status": "measured",
+       "value": {
+        "searches": 1,
+        "statesExamined": 24,
+        "candidateEvaluations": 24
+       }
+      },
+      "memoryAfter": {
+       "status": "unavailable",
+       "reason": "This worker has no memory API (a whole-worker measurement needs cross-origin isolation)."
+      },
+      "afterRestart": false
+     },
+     {
+      "seed": 5,
+      "kind": "prepared",
+      "status": "solved",
+      "solveMs": 51.39999961853027,
+      "moveCount": 2702,
+      "notes": "",
+      "search": {
+       "status": "measured",
+       "value": {
+        "searches": 1,
+        "statesExamined": 24,
+        "candidateEvaluations": 24
+       }
+      },
+      "memoryAfter": {
+       "status": "unavailable",
+       "reason": "This worker has no memory API (a whole-worker measurement needs cross-origin isolation)."
+      },
+      "afterRestart": false
+     }
+    ],
+    "memoryPeak": {
+     "status": "unavailable",
+     "reason": "This worker has no memory API (a whole-worker measurement needs cross-origin isolation)."
+    },
+    "restarts": [],
+    "inputsVerified": true
+   },
+   {
+    "algorithmId": "level2-rotation-quotient-search",
+    "goal": "any-orientation",
+    "workerStartMs": {
+     "status": "measured",
+     "value": 61.10000038146973
+    },
+    "setupMs": {
+     "status": "measured",
+     "value": 1.7999992370605469
+    },
+    "preparation": {
+     "status": "solved",
+     "ms": 958.2000007629395,
+     "method": "hook",
+     "scope": "prepare(): libraries and tables the solver would otherwise build on first use.",
+     "search": {
+      "status": "measured",
+      "value": {
+       "searches": 26,
+       "statesExamined": 1895602,
+       "candidateEvaluations": 393235578
+      }
+     },
+     "notes": ""
+    },
+    "coldTotalMs": {
+     "status": "measured",
+     "value": 1039.5
+    },
+    "trials": [
+     {
+      "seed": 6,
+      "kind": "cold",
+      "status": "solved",
+      "solveMs": 81.29999923706055,
+      "moveCount": 3410,
+      "notes": "",
+      "search": {
+       "status": "measured",
+       "value": {
+        "searches": 1,
+        "statesExamined": 522,
+        "candidateEvaluations": 522
+       }
+      },
+      "memoryAfter": {
+       "status": "unavailable",
+       "reason": "This worker has no memory API (a whole-worker measurement needs cross-origin isolation)."
+      },
+      "afterRestart": false
+     },
+     {
+      "seed": 1,
+      "kind": "prepared",
+      "status": "solved",
+      "solveMs": 46.60000038146973,
+      "moveCount": 2189,
+      "notes": "",
+      "search": {
+       "status": "measured",
+       "value": {
+        "searches": 1,
+        "statesExamined": 522,
+        "candidateEvaluations": 522
+       }
+      },
+      "memoryAfter": {
+       "status": "unavailable",
+       "reason": "This worker has no memory API (a whole-worker measurement needs cross-origin isolation)."
+      },
+      "afterRestart": false
+     },
+     {
+      "seed": 2,
+      "kind": "prepared",
+      "status": "solved",
+      "solveMs": 77.5,
+      "moveCount": 3828,
+      "notes": "",
+      "search": {
+       "status": "measured",
+       "value": {
+        "searches": 1,
+        "statesExamined": 522,
+        "candidateEvaluations": 522
+       }
+      },
+      "memoryAfter": {
+       "status": "unavailable",
+       "reason": "This worker has no memory API (a whole-worker measurement needs cross-origin isolation)."
+      },
+      "afterRestart": false
+     },
+     {
+      "seed": 3,
+      "kind": "prepared",
+      "status": "solved",
+      "solveMs": 80,
+      "moveCount": 4116,
+      "notes": "",
+      "search": {
+       "status": "measured",
+       "value": {
+        "searches": 1,
+        "statesExamined": 522,
+        "candidateEvaluations": 522
+       }
+      },
+      "memoryAfter": {
+       "status": "unavailable",
+       "reason": "This worker has no memory API (a whole-worker measurement needs cross-origin isolation)."
+      },
+      "afterRestart": false
+     },
+     {
+      "seed": 4,
+      "kind": "prepared",
+      "status": "solved",
+      "solveMs": 68.39999961853027,
+      "moveCount": 3354,
+      "notes": "",
+      "search": {
+       "status": "measured",
+       "value": {
+        "searches": 1,
+        "statesExamined": 522,
+        "candidateEvaluations": 522
+       }
+      },
+      "memoryAfter": {
+       "status": "unavailable",
+       "reason": "This worker has no memory API (a whole-worker measurement needs cross-origin isolation)."
+      },
+      "afterRestart": false
+     },
+     {
+      "seed": 5,
+      "kind": "prepared",
+      "status": "solved",
+      "solveMs": 55.60000038146973,
+      "moveCount": 2702,
+      "notes": "",
+      "search": {
+       "status": "measured",
+       "value": {
+        "searches": 1,
+        "statesExamined": 522,
+        "candidateEvaluations": 522
+       }
+      },
+      "memoryAfter": {
+       "status": "unavailable",
+       "reason": "This worker has no memory API (a whole-worker measurement needs cross-origin isolation)."
+      },
+      "afterRestart": false
+     }
+    ],
+    "memoryPeak": {
+     "status": "unavailable",
+     "reason": "This worker has no memory API (a whole-worker measurement needs cross-origin isolation)."
+    },
+    "restarts": [],
+    "inputsVerified": true
+   },
+   {
+    "algorithmId": "level2-block-restoration",
+    "goal": "exact",
+    "workerStartMs": {
+     "status": "measured",
+     "value": 60.5
+    },
+    "setupMs": {
+     "status": "measured",
+     "value": 1.3999996185302734
+    },
+    "preparation": {
+     "status": "solved",
+     "ms": 1022.6999988555908,
+     "method": "hook",
+     "scope": "prepare(): libraries and tables the solver would otherwise build on first use.",
+     "search": {
+      "status": "unavailable",
+      "reason": "Not reported: this solver has search paths the counters do not cover in this move system."
+     },
+     "notes": ""
+    },
+    "coldTotalMs": {
+     "status": "measured",
+     "value": 1193.1999988555908
+    },
+    "trials": [
+     {
+      "seed": 6,
+      "kind": "cold",
+      "status": "solved",
+      "solveMs": 170.5,
+      "moveCount": 3344,
+      "notes": "",
+      "search": {
+       "status": "unavailable",
+       "reason": "Not reported: this solver has search paths the counters do not cover in this move system."
+      },
+      "memoryAfter": {
+       "status": "unavailable",
+       "reason": "This worker has no memory API (a whole-worker measurement needs cross-origin isolation)."
+      },
+      "afterRestart": false
+     },
+     {
+      "seed": 1,
+      "kind": "prepared",
+      "status": "solved",
+      "solveMs": 111.5999984741211,
+      "moveCount": 2139,
+      "notes": "",
+      "search": {
+       "status": "unavailable",
+       "reason": "Not reported: this solver has search paths the counters do not cover in this move system."
+      },
+      "memoryAfter": {
+       "status": "unavailable",
+       "reason": "This worker has no memory API (a whole-worker measurement needs cross-origin isolation)."
+      },
+      "afterRestart": false
+     },
+     {
+      "seed": 2,
+      "kind": "prepared",
+      "status": "solved",
+      "solveMs": 144.89999961853027,
+      "moveCount": 3778,
+      "notes": "",
+      "search": {
+       "status": "unavailable",
+       "reason": "Not reported: this solver has search paths the counters do not cover in this move system."
+      },
+      "memoryAfter": {
+       "status": "unavailable",
+       "reason": "This worker has no memory API (a whole-worker measurement needs cross-origin isolation)."
+      },
+      "afterRestart": false
+     },
+     {
+      "seed": 3,
+      "kind": "prepared",
+      "status": "solved",
+      "solveMs": 133.89999961853027,
+      "moveCount": 4028,
+      "notes": "",
+      "search": {
+       "status": "unavailable",
+       "reason": "Not reported: this solver has search paths the counters do not cover in this move system."
+      },
+      "memoryAfter": {
+       "status": "unavailable",
+       "reason": "This worker has no memory API (a whole-worker measurement needs cross-origin isolation)."
+      },
+      "afterRestart": false
+     },
+     {
+      "seed": 4,
+      "kind": "prepared",
+      "status": "solved",
+      "solveMs": 143.29999923706055,
+      "moveCount": 3309,
+      "notes": "",
+      "search": {
+       "status": "unavailable",
+       "reason": "Not reported: this solver has search paths the counters do not cover in this move system."
+      },
+      "memoryAfter": {
+       "status": "unavailable",
+       "reason": "This worker has no memory API (a whole-worker measurement needs cross-origin isolation)."
+      },
+      "afterRestart": false
+     },
+     {
+      "seed": 5,
+      "kind": "prepared",
+      "status": "solved",
+      "solveMs": 129.89999961853027,
+      "moveCount": 2679,
+      "notes": "",
+      "search": {
+       "status": "unavailable",
+       "reason": "Not reported: this solver has search paths the counters do not cover in this move system."
+      },
+      "memoryAfter": {
+       "status": "unavailable",
+       "reason": "This worker has no memory API (a whole-worker measurement needs cross-origin isolation)."
+      },
+      "afterRestart": false
+     }
+    ],
+    "memoryPeak": {
+     "status": "unavailable",
+     "reason": "This worker has no memory API (a whole-worker measurement needs cross-origin isolation)."
+    },
+    "restarts": [],
+    "inputsVerified": true
+   }
+  ],
+  "startedAt": "2026-12-12T06:02:53.236Z",
+  "finishedAt": "2026-12-12T06:03:08.793Z",
+  "cancelled": false
+ }
+}

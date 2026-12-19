@@ -1,0 +1,265 @@
+{
+ "version": 1,
+ "spec": {
+  "moveSystem": "standard",
+  "level": 2,
+  "algorithmIds": [
+   "level2-certified",
+   "level2-slice-reduction"
+  ],
+  "scrambleAlgorithmId": "level2-certified",
+  "seeds": [
+   1,
+   2
+  ],
+  "coldSeed": 3,
+  "length": 20,
+  "runOrder": [
+   "level2-certified",
+   "level2-slice-reduction"
+  ]
+ },
+ "limits": {
+  "timeLimitMs": 3000,
+  "memoryLimitMb": null
+ },
+ "environment": {
+  "runtime": "node",
+  "userAgent": "Node v24.11.0 (darwin arm64; Apple M4; 32 GiB; V8 heap cap 8192 MB)",
+  "hardwareConcurrency": 10,
+  "crossOriginIsolated": false,
+  "memoryLimitEnforcement": "checked-after-phase",
+  "memoryApi": "process.resourceUsage().maxRSS (Node process peak resident memory)"
+ },
+ "inputs": [
+  {
+   "seed": 1,
+   "fingerprintHash": "04bb7727d3289a:12158",
+   "displaced": 134,
+   "ranked": true
+  },
+  {
+   "seed": 2,
+   "fingerprintHash": "0487d54edf85c2:12370",
+   "displaced": 336,
+   "ranked": true
+  },
+  {
+   "seed": 3,
+   "fingerprintHash": "07d6a04ef38d47:12146",
+   "displaced": 184,
+   "ranked": false
+  }
+ ],
+ "scrambleMs": 29.106167,
+ "solverOrder": [
+  "level2-certified",
+  "level2-slice-reduction"
+ ],
+ "evaluations": [
+  {
+   "algorithmId": "level2-certified",
+   "goal": "exact",
+   "workerStartMs": {
+    "status": "measured",
+    "value": 197.47812500000003
+   },
+   "setupMs": {
+    "status": "measured",
+    "value": 1.7528330000000096
+   },
+   "preparation": {
+    "status": "solved",
+    "ms": 1160.399666,
+    "method": "hook",
+    "scope": "prepare(): libraries and tables the solver would otherwise build on first use.",
+    "search": {
+     "status": "measured",
+     "value": {
+      "searches": 25,
+      "statesExamined": 1895080,
+      "candidateEvaluations": 359544672
+     }
+    },
+    "notes": ""
+   },
+   "coldTotalMs": {
+    "status": "measured",
+    "value": 1203.067083
+   },
+   "trials": [
+    {
+     "seed": 3,
+     "kind": "cold",
+     "status": "solved",
+     "solveMs": 42.46675000000005,
+     "moveCount": 2695,
+     "notes": "",
+     "search": {
+      "status": "measured",
+      "value": {
+       "searches": 0,
+       "statesExamined": 0,
+       "candidateEvaluations": 0
+      }
+     },
+     "memoryAfter": {
+      "status": "measured",
+      "value": {
+       "scope": "process",
+       "kind": "high-water",
+       "bytes": 287113216,
+       "api": "process.resourceUsage().maxRSS"
+      }
+     },
+     "afterRestart": false
+    },
+    {
+     "seed": 1,
+     "kind": "prepared",
+     "status": "solved",
+     "solveMs": 14.035291000000143,
+     "moveCount": 1219,
+     "notes": "",
+     "search": {
+      "status": "measured",
+      "value": {
+       "searches": 0,
+       "statesExamined": 0,
+       "candidateEvaluations": 0
+      }
+     },
+     "memoryAfter": {
+      "status": "measured",
+      "value": {
+       "scope": "process",
+       "kind": "high-water",
+       "bytes": 287211520,
+       "api": "process.resourceUsage().maxRSS"
+      }
+     },
+     "afterRestart": false
+    },
+    {
+     "seed": 2,
+     "kind": "prepared",
+     "status": "solved",
+     "solveMs": 41.29445799999985,
+     "moveCount": 3699,
+     "notes": "",
+     "search": {
+      "status": "measured",
+      "value": {
+       "searches": 0,
+       "statesExamined": 0,
+       "candidateEvaluations": 0
+      }
+     },
+     "memoryAfter": {
+      "status": "measured",
+      "value": {
+       "scope": "process",
+       "kind": "high-water",
+       "bytes": 288948224,
+       "api": "process.resourceUsage().maxRSS"
+      }
+     },
+     "afterRestart": false
+    }
+   ],
+   "memoryPeak": {
+    "status": "measured",
+    "value": {
+     "scope": "process",
+     "kind": "high-water",
+     "bytes": 288948224,
+     "api": "process.resourceUsage().maxRSS"
+    }
+   },
+   "restarts": [],
+   "inputsVerified": true
+  },
+  {
+   "algorithmId": "level2-slice-reduction",
+   "goal": "exact",
+   "workerStartMs": {
+    "status": "measured",
+    "value": 196.20299999999997
+   },
+   "setupMs": {
+    "status": "measured",
+    "value": 1.7360829999999794
+   },
+   "preparation": {
+    "status": "timeout",
+    "method": "hook",
+    "scope": "",
+    "search": {
+     "status": "unavailable",
+     "reason": "Not run."
+    },
+    "notes": "timeout: Exceeded the 3 s limit."
+   },
+   "coldTotalMs": {
+    "status": "unavailable",
+    "reason": "No cold solve finished."
+   },
+   "trials": [
+    {
+     "seed": 3,
+     "kind": "cold",
+     "status": "not-run",
+     "notes": "Preparation timeout: Exceeded the 3 s limit.",
+     "search": {
+      "status": "unavailable",
+      "reason": "Preparation timeout: Exceeded the 3 s limit."
+     },
+     "memoryAfter": {
+      "status": "unavailable",
+      "reason": "Preparation timeout: Exceeded the 3 s limit."
+     },
+     "afterRestart": false
+    },
+    {
+     "seed": 1,
+     "kind": "prepared",
+     "status": "not-run",
+     "notes": "Preparation timeout: Exceeded the 3 s limit.",
+     "search": {
+      "status": "unavailable",
+      "reason": "Preparation timeout: Exceeded the 3 s limit."
+     },
+     "memoryAfter": {
+      "status": "unavailable",
+      "reason": "Preparation timeout: Exceeded the 3 s limit."
+     },
+     "afterRestart": false
+    },
+    {
+     "seed": 2,
+     "kind": "prepared",
+     "status": "not-run",
+     "notes": "Preparation timeout: Exceeded the 3 s limit.",
+     "search": {
+      "status": "unavailable",
+      "reason": "Preparation timeout: Exceeded the 3 s limit."
+     },
+     "memoryAfter": {
+      "status": "unavailable",
+      "reason": "Preparation timeout: Exceeded the 3 s limit."
+     },
+     "afterRestart": false
+    }
+   ],
+   "memoryPeak": {
+    "status": "unavailable",
+    "reason": "Preparation timeout: Exceeded the 3 s limit."
+   },
+   "restarts": [],
+   "inputsVerified": true
+  }
+ ],
+ "startedAt": "2026-12-12T05:05:24.581Z",
+ "finishedAt": "2026-12-12T05:05:29.474Z",
+ "cancelled": false
+}

@@ -1,0 +1,1038 @@
+{
+ "version": 1,
+ "spec": {
+  "moveSystem": "inner-square",
+  "level": 2,
+  "algorithmIds": [
+   "level2-inner-square-coset",
+   "level2-certified",
+   "level2-rotation-target",
+   "level2-rotation-quotient-search",
+   "level2-block-restoration"
+  ],
+  "scrambleAlgorithmId": "level2-certified",
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "coldSeed": 6,
+  "length": 20,
+  "runOrder": [
+   "level2-inner-square-coset",
+   "level2-certified",
+   "level2-rotation-target",
+   "level2-rotation-quotient-search",
+   "level2-block-restoration"
+  ]
+ },
+ "limits": {
+  "timeLimitMs": 120000,
+  "memoryLimitMb": null
+ },
+ "environment": {
+  "runtime": "node",
+  "userAgent": "Node v24.11.0 (darwin arm64; Apple M4; 32 GiB; V8 heap cap 8192 MB)",
+  "hardwareConcurrency": 10,
+  "crossOriginIsolated": false,
+  "memoryLimitEnforcement": "checked-after-phase",
+  "memoryApi": "process.resourceUsage().maxRSS (Node process peak resident memory)"
+ },
+ "inputs": [
+  {
+   "seed": 1,
+   "fingerprintHash": "1a8540ebee75b9:12311",
+   "displaced": 192,
+   "ranked": true
+  },
+  {
+   "seed": 2,
+   "fingerprintHash": "12119f38157aff:12460",
+   "displaced": 359,
+   "ranked": true
+  },
+  {
+   "seed": 3,
+   "fingerprintHash": "1427418893f5b4:12400",
+   "displaced": 370,
+   "ranked": true
+  },
+  {
+   "seed": 4,
+   "fingerprintHash": "1528ae8f872b56:12335",
+   "displaced": 256,
+   "ranked": true
+  },
+  {
+   "seed": 5,
+   "fingerprintHash": "15134cf763cdb6:12268",
+   "displaced": 222,
+   "ranked": true
+  },
+  {
+   "seed": 6,
+   "fingerprintHash": "16ee1cfca1f1eb:12366",
+   "displaced": 258,
+   "ranked": false
+  }
+ ],
+ "scrambleMs": 39.04849999999999,
+ "solverOrder": [
+  "level2-inner-square-coset",
+  "level2-certified",
+  "level2-rotation-target",
+  "level2-rotation-quotient-search",
+  "level2-block-restoration"
+ ],
+ "evaluations": [
+  {
+   "algorithmId": "level2-inner-square-coset",
+   "goal": "exact",
+   "workerStartMs": {
+    "status": "measured",
+    "value": 197.41141600000003
+   },
+   "setupMs": {
+    "status": "measured",
+    "value": 1.934958999999992
+   },
+   "preparation": {
+    "status": "solved",
+    "ms": 6021.12875,
+    "method": "hook",
+    "scope": "prepare(): libraries and tables the solver would otherwise build on first use.",
+    "search": {
+     "status": "unavailable",
+     "reason": "Not reported: this solver has search paths the counters do not cover in this move system."
+    },
+    "notes": ""
+   },
+   "coldTotalMs": {
+    "status": "measured",
+    "value": 6858.165999999999
+   },
+   "trials": [
+    {
+     "seed": 6,
+     "kind": "cold",
+     "status": "solved",
+     "solveMs": 836.879167,
+     "moveCount": 1777,
+     "notes": "",
+     "search": {
+      "status": "unavailable",
+      "reason": "Not reported: this solver has search paths the counters do not cover in this move system."
+     },
+     "memoryAfter": {
+      "status": "measured",
+      "value": {
+       "scope": "process",
+       "kind": "high-water",
+       "bytes": 828882944,
+       "api": "process.resourceUsage().maxRSS"
+      }
+     },
+     "afterRestart": false
+    },
+    {
+     "seed": 1,
+     "kind": "prepared",
+     "status": "solved",
+     "solveMs": 814.4847499999996,
+     "moveCount": 1268,
+     "notes": "",
+     "search": {
+      "status": "unavailable",
+      "reason": "Not reported: this solver has search paths the counters do not cover in this move system."
+     },
+     "memoryAfter": {
+      "status": "measured",
+      "value": {
+       "scope": "process",
+       "kind": "high-water",
+       "bytes": 832126976,
+       "api": "process.resourceUsage().maxRSS"
+      }
+     },
+     "afterRestart": false
+    },
+    {
+     "seed": 2,
+     "kind": "prepared",
+     "status": "solved",
+     "solveMs": 690.5687500000004,
+     "moveCount": 2014,
+     "notes": "",
+     "search": {
+      "status": "unavailable",
+      "reason": "Not reported: this solver has search paths the counters do not cover in this move system."
+     },
+     "memoryAfter": {
+      "status": "measured",
+      "value": {
+       "scope": "process",
+       "kind": "high-water",
+       "bytes": 835076096,
+       "api": "process.resourceUsage().maxRSS"
+      }
+     },
+     "afterRestart": false
+    },
+    {
+     "seed": 3,
+     "kind": "prepared",
+     "status": "solved",
+     "solveMs": 657.1470829999998,
+     "moveCount": 2053,
+     "notes": "",
+     "search": {
+      "status": "unavailable",
+      "reason": "Not reported: this solver has search paths the counters do not cover in this move system."
+     },
+     "memoryAfter": {
+      "status": "measured",
+      "value": {
+       "scope": "process",
+       "kind": "high-water",
+       "bytes": 837795840,
+       "api": "process.resourceUsage().maxRSS"
+      }
+     },
+     "afterRestart": false
+    },
+    {
+     "seed": 4,
+     "kind": "prepared",
+     "status": "solved",
+     "solveMs": 896.231667,
+     "moveCount": 1979,
+     "notes": "",
+     "search": {
+      "status": "unavailable",
+      "reason": "Not reported: this solver has search paths the counters do not cover in this move system."
+     },
+     "memoryAfter": {
+      "status": "measured",
+      "value": {
+       "scope": "process",
+       "kind": "high-water",
+       "bytes": 840073216,
+       "api": "process.resourceUsage().maxRSS"
+      }
+     },
+     "afterRestart": false
+    },
+    {
+     "seed": 5,
+     "kind": "prepared",
+     "status": "solved",
+     "solveMs": 872.5218330000007,
+     "moveCount": 1908,
+     "notes": "",
+     "search": {
+      "status": "unavailable",
+      "reason": "Not reported: this solver has search paths the counters do not cover in this move system."
+     },
+     "memoryAfter": {
+      "status": "measured",
+      "value": {
+       "scope": "process",
+       "kind": "high-water",
+       "bytes": 844021760,
+       "api": "process.resourceUsage().maxRSS"
+      }
+     },
+     "afterRestart": false
+    }
+   ],
+   "memoryPeak": {
+    "status": "measured",
+    "value": {
+     "scope": "process",
+     "kind": "high-water",
+     "bytes": 844021760,
+     "api": "process.resourceUsage().maxRSS"
+    }
+   },
+   "restarts": [],
+   "inputsVerified": true
+  },
+  {
+   "algorithmId": "level2-certified",
+   "goal": "exact",
+   "workerStartMs": {
+    "status": "measured",
+    "value": 198.09087499999987
+   },
+   "setupMs": {
+    "status": "measured",
+    "value": 1.9410000000000025
+   },
+   "preparation": {
+    "status": "solved",
+    "ms": 1093.879792,
+    "method": "hook",
+    "scope": "prepare(): libraries and tables the solver would otherwise build on first use.",
+    "search": {
+     "status": "measured",
+     "value": {
+      "searches": 25,
+      "statesExamined": 1895080,
+      "candidateEvaluations": 393235056
+     }
+    },
+    "notes": ""
+   },
+   "coldTotalMs": {
+    "status": "measured",
+    "value": 1143.9753329999999
+   },
+   "trials": [
+    {
+     "seed": 6,
+     "kind": "cold",
+     "status": "solved",
+     "solveMs": 49.92095799999993,
+     "moveCount": 3410,
+     "notes": "",
+     "search": {
+      "status": "measured",
+      "value": {
+       "searches": 0,
+       "statesExamined": 0,
+       "candidateEvaluations": 0
+      }
+     },
+     "memoryAfter": {
+      "status": "measured",
+      "value": {
+       "scope": "process",
+       "kind": "high-water",
+       "bytes": 292257792,
+       "api": "process.resourceUsage().maxRSS"
+      }
+     },
+     "afterRestart": false
+    },
+    {
+     "seed": 1,
+     "kind": "prepared",
+     "status": "solved",
+     "solveMs": 24.89479099999994,
+     "moveCount": 2189,
+     "notes": "",
+     "search": {
+      "status": "measured",
+      "value": {
+       "searches": 0,
+       "statesExamined": 0,
+       "candidateEvaluations": 0
+      }
+     },
+     "memoryAfter": {
+      "status": "measured",
+      "value": {
+       "scope": "process",
+       "kind": "high-water",
+       "bytes": 292732928,
+       "api": "process.resourceUsage().maxRSS"
+      }
+     },
+     "afterRestart": false
+    },
+    {
+     "seed": 2,
+     "kind": "prepared",
+     "status": "solved",
+     "solveMs": 43.22354100000007,
+     "moveCount": 3828,
+     "notes": "",
+     "search": {
+      "status": "measured",
+      "value": {
+       "searches": 0,
+       "statesExamined": 0,
+       "candidateEvaluations": 0
+      }
+     },
+     "memoryAfter": {
+      "status": "measured",
+      "value": {
+       "scope": "process",
+       "kind": "high-water",
+       "bytes": 293437440,
+       "api": "process.resourceUsage().maxRSS"
+      }
+     },
+     "afterRestart": false
+    },
+    {
+     "seed": 3,
+     "kind": "prepared",
+     "status": "solved",
+     "solveMs": 45.49649999999997,
+     "moveCount": 4116,
+     "notes": "",
+     "search": {
+      "status": "measured",
+      "value": {
+       "searches": 0,
+       "statesExamined": 0,
+       "candidateEvaluations": 0
+      }
+     },
+     "memoryAfter": {
+      "status": "measured",
+      "value": {
+       "scope": "process",
+       "kind": "high-water",
+       "bytes": 294518784,
+       "api": "process.resourceUsage().maxRSS"
+      }
+     },
+     "afterRestart": false
+    },
+    {
+     "seed": 4,
+     "kind": "prepared",
+     "status": "solved",
+     "solveMs": 37.29341700000009,
+     "moveCount": 3354,
+     "notes": "",
+     "search": {
+      "status": "measured",
+      "value": {
+       "searches": 0,
+       "statesExamined": 0,
+       "candidateEvaluations": 0
+      }
+     },
+     "memoryAfter": {
+      "status": "measured",
+      "value": {
+       "scope": "process",
+       "kind": "high-water",
+       "bytes": 295075840,
+       "api": "process.resourceUsage().maxRSS"
+      }
+     },
+     "afterRestart": false
+    },
+    {
+     "seed": 5,
+     "kind": "prepared",
+     "status": "solved",
+     "solveMs": 29.880959000000075,
+     "moveCount": 2702,
+     "notes": "",
+     "search": {
+      "status": "measured",
+      "value": {
+       "searches": 0,
+       "statesExamined": 0,
+       "candidateEvaluations": 0
+      }
+     },
+     "memoryAfter": {
+      "status": "measured",
+      "value": {
+       "scope": "process",
+       "kind": "high-water",
+       "bytes": 295567360,
+       "api": "process.resourceUsage().maxRSS"
+      }
+     },
+     "afterRestart": false
+    }
+   ],
+   "memoryPeak": {
+    "status": "measured",
+    "value": {
+     "scope": "process",
+     "kind": "high-water",
+     "bytes": 295567360,
+     "api": "process.resourceUsage().maxRSS"
+    }
+   },
+   "restarts": [],
+   "inputsVerified": true
+  },
+  {
+   "algorithmId": "level2-rotation-target",
+   "goal": "any-orientation",
+   "workerStartMs": {
+    "status": "measured",
+    "value": 197.7016249999997
+   },
+   "setupMs": {
+    "status": "measured",
+    "value": 1.9243749999999977
+   },
+   "preparation": {
+    "status": "solved",
+    "ms": 1289.216625,
+    "method": "hook",
+    "scope": "prepare(): libraries and tables the solver would otherwise build on first use.",
+    "search": {
+     "status": "measured",
+     "value": {
+      "searches": 25,
+      "statesExamined": 1895080,
+      "candidateEvaluations": 393235056
+     }
+    },
+    "notes": ""
+   },
+   "coldTotalMs": {
+    "status": "measured",
+    "value": 1378.142959
+   },
+   "trials": [
+    {
+     "seed": 6,
+     "kind": "cold",
+     "status": "solved",
+     "solveMs": 88.76983400000017,
+     "moveCount": 3410,
+     "notes": "",
+     "search": {
+      "status": "measured",
+      "value": {
+       "searches": 1,
+       "statesExamined": 24,
+       "candidateEvaluations": 24
+      }
+     },
+     "memoryAfter": {
+      "status": "measured",
+      "value": {
+       "scope": "process",
+       "kind": "high-water",
+       "bytes": 294551552,
+       "api": "process.resourceUsage().maxRSS"
+      }
+     },
+     "afterRestart": false
+    },
+    {
+     "seed": 1,
+     "kind": "prepared",
+     "status": "solved",
+     "solveMs": 47.780291000000034,
+     "moveCount": 2189,
+     "notes": "",
+     "search": {
+      "status": "measured",
+      "value": {
+       "searches": 1,
+       "statesExamined": 24,
+       "candidateEvaluations": 24
+      }
+     },
+     "memoryAfter": {
+      "status": "measured",
+      "value": {
+       "scope": "process",
+       "kind": "high-water",
+       "bytes": 294879232,
+       "api": "process.resourceUsage().maxRSS"
+      }
+     },
+     "afterRestart": false
+    },
+    {
+     "seed": 2,
+     "kind": "prepared",
+     "status": "solved",
+     "solveMs": 72.5518340000001,
+     "moveCount": 3356,
+     "notes": "",
+     "search": {
+      "status": "measured",
+      "value": {
+       "searches": 1,
+       "statesExamined": 24,
+       "candidateEvaluations": 24
+      }
+     },
+     "memoryAfter": {
+      "status": "measured",
+      "value": {
+       "scope": "process",
+       "kind": "high-water",
+       "bytes": 295387136,
+       "api": "process.resourceUsage().maxRSS"
+      }
+     },
+     "afterRestart": false
+    },
+    {
+     "seed": 3,
+     "kind": "prepared",
+     "status": "solved",
+     "solveMs": 51.02779199999986,
+     "moveCount": 2381,
+     "notes": "",
+     "search": {
+      "status": "measured",
+      "value": {
+       "searches": 1,
+       "statesExamined": 24,
+       "candidateEvaluations": 24
+      }
+     },
+     "memoryAfter": {
+      "status": "measured",
+      "value": {
+       "scope": "process",
+       "kind": "high-water",
+       "bytes": 296157184,
+       "api": "process.resourceUsage().maxRSS"
+      }
+     },
+     "afterRestart": false
+    },
+    {
+     "seed": 4,
+     "kind": "prepared",
+     "status": "solved",
+     "solveMs": 65.82908300000008,
+     "moveCount": 3354,
+     "notes": "",
+     "search": {
+      "status": "measured",
+      "value": {
+       "searches": 1,
+       "statesExamined": 24,
+       "candidateEvaluations": 24
+      }
+     },
+     "memoryAfter": {
+      "status": "measured",
+      "value": {
+       "scope": "process",
+       "kind": "high-water",
+       "bytes": 296861696,
+       "api": "process.resourceUsage().maxRSS"
+      }
+     },
+     "afterRestart": false
+    },
+    {
+     "seed": 5,
+     "kind": "prepared",
+     "status": "solved",
+     "solveMs": 49.669624999999996,
+     "moveCount": 2702,
+     "notes": "",
+     "search": {
+      "status": "measured",
+      "value": {
+       "searches": 1,
+       "statesExamined": 24,
+       "candidateEvaluations": 24
+      }
+     },
+     "memoryAfter": {
+      "status": "measured",
+      "value": {
+       "scope": "process",
+       "kind": "high-water",
+       "bytes": 297517056,
+       "api": "process.resourceUsage().maxRSS"
+      }
+     },
+     "afterRestart": false
+    }
+   ],
+   "memoryPeak": {
+    "status": "measured",
+    "value": {
+     "scope": "process",
+     "kind": "high-water",
+     "bytes": 297517056,
+     "api": "process.resourceUsage().maxRSS"
+    }
+   },
+   "restarts": [],
+   "inputsVerified": true
+  },
+  {
+   "algorithmId": "level2-rotation-quotient-search",
+   "goal": "any-orientation",
+   "workerStartMs": {
+    "status": "measured",
+    "value": 200.53566599999976
+   },
+   "setupMs": {
+    "status": "measured",
+    "value": 1.8673749999999814
+   },
+   "preparation": {
+    "status": "solved",
+    "ms": 1100.0828339999998,
+    "method": "hook",
+    "scope": "prepare(): libraries and tables the solver would otherwise build on first use.",
+    "search": {
+     "status": "measured",
+     "value": {
+      "searches": 26,
+      "statesExamined": 1895602,
+      "candidateEvaluations": 393235578
+     }
+    },
+    "notes": ""
+   },
+   "coldTotalMs": {
+    "status": "measured",
+    "value": 1191.285084
+   },
+   "trials": [
+    {
+     "seed": 6,
+     "kind": "cold",
+     "status": "solved",
+     "solveMs": 91.04074999999989,
+     "moveCount": 3410,
+     "notes": "",
+     "search": {
+      "status": "measured",
+      "value": {
+       "searches": 1,
+       "statesExamined": 522,
+       "candidateEvaluations": 522
+      }
+     },
+     "memoryAfter": {
+      "status": "measured",
+      "value": {
+       "scope": "process",
+       "kind": "high-water",
+       "bytes": 300105728,
+       "api": "process.resourceUsage().maxRSS"
+      }
+     },
+     "afterRestart": false
+    },
+    {
+     "seed": 1,
+     "kind": "prepared",
+     "status": "solved",
+     "solveMs": 53.527458000000024,
+     "moveCount": 2189,
+     "notes": "",
+     "search": {
+      "status": "measured",
+      "value": {
+       "searches": 1,
+       "statesExamined": 522,
+       "candidateEvaluations": 522
+      }
+     },
+     "memoryAfter": {
+      "status": "measured",
+      "value": {
+       "scope": "process",
+       "kind": "high-water",
+       "bytes": 301187072,
+       "api": "process.resourceUsage().maxRSS"
+      }
+     },
+     "afterRestart": false
+    },
+    {
+     "seed": 2,
+     "kind": "prepared",
+     "status": "solved",
+     "solveMs": 89.06879100000015,
+     "moveCount": 3828,
+     "notes": "",
+     "search": {
+      "status": "measured",
+      "value": {
+       "searches": 1,
+       "statesExamined": 522,
+       "candidateEvaluations": 522
+      }
+     },
+     "memoryAfter": {
+      "status": "measured",
+      "value": {
+       "scope": "process",
+       "kind": "high-water",
+       "bytes": 302071808,
+       "api": "process.resourceUsage().maxRSS"
+      }
+     },
+     "afterRestart": false
+    },
+    {
+     "seed": 3,
+     "kind": "prepared",
+     "status": "solved",
+     "solveMs": 80.42937500000016,
+     "moveCount": 4116,
+     "notes": "",
+     "search": {
+      "status": "measured",
+      "value": {
+       "searches": 1,
+       "statesExamined": 522,
+       "candidateEvaluations": 522
+      }
+     },
+     "memoryAfter": {
+      "status": "measured",
+      "value": {
+       "scope": "process",
+       "kind": "high-water",
+       "bytes": 304414720,
+       "api": "process.resourceUsage().maxRSS"
+      }
+     },
+     "afterRestart": false
+    },
+    {
+     "seed": 4,
+     "kind": "prepared",
+     "status": "solved",
+     "solveMs": 66.59179200000017,
+     "moveCount": 3354,
+     "notes": "",
+     "search": {
+      "status": "measured",
+      "value": {
+       "searches": 1,
+       "statesExamined": 522,
+       "candidateEvaluations": 522
+      }
+     },
+     "memoryAfter": {
+      "status": "measured",
+      "value": {
+       "scope": "process",
+       "kind": "high-water",
+       "bytes": 305020928,
+       "api": "process.resourceUsage().maxRSS"
+      }
+     },
+     "afterRestart": false
+    },
+    {
+     "seed": 5,
+     "kind": "prepared",
+     "status": "solved",
+     "solveMs": 54.74145800000019,
+     "moveCount": 2702,
+     "notes": "",
+     "search": {
+      "status": "measured",
+      "value": {
+       "searches": 1,
+       "statesExamined": 522,
+       "candidateEvaluations": 522
+      }
+     },
+     "memoryAfter": {
+      "status": "measured",
+      "value": {
+       "scope": "process",
+       "kind": "high-water",
+       "bytes": 305659904,
+       "api": "process.resourceUsage().maxRSS"
+      }
+     },
+     "afterRestart": false
+    }
+   ],
+   "memoryPeak": {
+    "status": "measured",
+    "value": {
+     "scope": "process",
+     "kind": "high-water",
+     "bytes": 305659904,
+     "api": "process.resourceUsage().maxRSS"
+    }
+   },
+   "restarts": [],
+   "inputsVerified": true
+  },
+  {
+   "algorithmId": "level2-block-restoration",
+   "goal": "exact",
+   "workerStartMs": {
+    "status": "measured",
+    "value": 200.8762919999972
+   },
+   "setupMs": {
+    "status": "measured",
+    "value": 1.8849579999999833
+   },
+   "preparation": {
+    "status": "solved",
+    "ms": 1199.528291,
+    "method": "hook",
+    "scope": "prepare(): libraries and tables the solver would otherwise build on first use.",
+    "search": {
+     "status": "unavailable",
+     "reason": "Not reported: this solver has search paths the counters do not cover in this move system."
+    },
+    "notes": ""
+   },
+   "coldTotalMs": {
+    "status": "measured",
+    "value": 1397.6475
+   },
+   "trials": [
+    {
+     "seed": 6,
+     "kind": "cold",
+     "status": "solved",
+     "solveMs": 197.94491700000003,
+     "moveCount": 3344,
+     "notes": "",
+     "search": {
+      "status": "unavailable",
+      "reason": "Not reported: this solver has search paths the counters do not cover in this move system."
+     },
+     "memoryAfter": {
+      "status": "measured",
+      "value": {
+       "scope": "process",
+       "kind": "high-water",
+       "bytes": 337395712,
+       "api": "process.resourceUsage().maxRSS"
+      }
+     },
+     "afterRestart": false
+    },
+    {
+     "seed": 1,
+     "kind": "prepared",
+     "status": "solved",
+     "solveMs": 125.95849999999996,
+     "moveCount": 2139,
+     "notes": "",
+     "search": {
+      "status": "unavailable",
+      "reason": "Not reported: this solver has search paths the counters do not cover in this move system."
+     },
+     "memoryAfter": {
+      "status": "measured",
+      "value": {
+       "scope": "process",
+       "kind": "high-water",
+       "bytes": 338329600,
+       "api": "process.resourceUsage().maxRSS"
+      }
+     },
+     "afterRestart": false
+    },
+    {
+     "seed": 2,
+     "kind": "prepared",
+     "status": "solved",
+     "solveMs": 160.98354100000006,
+     "moveCount": 3778,
+     "notes": "",
+     "search": {
+      "status": "unavailable",
+      "reason": "Not reported: this solver has search paths the counters do not cover in this move system."
+     },
+     "memoryAfter": {
+      "status": "measured",
+      "value": {
+       "scope": "process",
+       "kind": "high-water",
+       "bytes": 340000768,
+       "api": "process.resourceUsage().maxRSS"
+      }
+     },
+     "afterRestart": false
+    },
+    {
+     "seed": 3,
+     "kind": "prepared",
+     "status": "solved",
+     "solveMs": 151.66374999999994,
+     "moveCount": 4028,
+     "notes": "",
+     "search": {
+      "status": "unavailable",
+      "reason": "Not reported: this solver has search paths the counters do not cover in this move system."
+     },
+     "memoryAfter": {
+      "status": "measured",
+      "value": {
+       "scope": "process",
+       "kind": "high-water",
+       "bytes": 341409792,
+       "api": "process.resourceUsage().maxRSS"
+      }
+     },
+     "afterRestart": false
+    },
+    {
+     "seed": 4,
+     "kind": "prepared",
+     "status": "solved",
+     "solveMs": 151.79029200000014,
+     "moveCount": 3309,
+     "notes": "",
+     "search": {
+      "status": "unavailable",
+      "reason": "Not reported: this solver has search paths the counters do not cover in this move system."
+     },
+     "memoryAfter": {
+      "status": "measured",
+      "value": {
+       "scope": "process",
+       "kind": "high-water",
+       "bytes": 342179840,
+       "api": "process.resourceUsage().maxRSS"
+      }
+     },
+     "afterRestart": false
+    },
+    {
+     "seed": 5,
+     "kind": "prepared",
+     "status": "solved",
+     "solveMs": 141.7852499999999,
+     "moveCount": 2679,
+     "notes": "",
+     "search": {
+      "status": "unavailable",
+      "reason": "Not reported: this solver has search paths the counters do not cover in this move system."
+     },
+     "memoryAfter": {
+      "status": "measured",
+      "value": {
+       "scope": "process",
+       "kind": "high-water",
+       "bytes": 342982656,
+       "api": "process.resourceUsage().maxRSS"
+      }
+     },
+     "afterRestart": false
+    }
+   ],
+   "memoryPeak": {
+    "status": "measured",
+    "value": {
+     "scope": "process",
+     "kind": "high-water",
+     "bytes": 342982656,
+     "api": "process.resourceUsage().maxRSS"
+    }
+   },
+   "restarts": [],
+   "inputsVerified": true
+  }
+ ],
+ "startedAt": "2026-12-12T05:04:55.316Z",
+ "finishedAt": "2026-12-12T05:05:14.039Z",
+ "cancelled": false
+}

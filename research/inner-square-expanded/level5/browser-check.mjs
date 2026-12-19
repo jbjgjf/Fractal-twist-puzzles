@@ -54,8 +54,9 @@ while (Date.now() - started < timeoutMinutes * 60000) {
   if (progress) log.push(progress);
   const alert = await evaluate(`document.querySelector('[role=alert]')?.textContent ?? ''`);
   const memory = await evaluate(`performance.memory ? Math.round(performance.memory.usedJSHeapSize / 1e6) : -1`);
-  console.log(`${Math.round((Date.now() - started) / 1000)} s · ${(status.match(/\d+\/\d+ runs[^.]*/) ?? [''])[0]} · ${progress} · main heap ${memory} MB ${alert ? `· ALERT ${alert}` : ''}`);
-  if (alert || /1\/1 runs(?! · running)/.test(status)) break;
+  console.log(`${Math.round((Date.now() - started) / 1000)} s · ${(status.match(/\d+\/\d+ solvers[^.]*/) ?? [''])[0]} · ${progress} · main heap ${memory} MB ${alert ? `· ALERT ${alert}` : ''}`);
+  // The comparison page reports "N/N solvers", with " · running" until the run ends.
+  if (alert || (/\d+\/\d+ solvers/.test(status) && !/running/.test(status))) break;
 }
 const chart = await evaluate(`document.body.innerText`);
 writeFileSync('research/inner-square-expanded/out/L5/browser-check.json', JSON.stringify({ length, status, seconds: Math.round((Date.now() - started) / 1000), log, page: chart.slice(0, 4000) }, null, 1) + '\n');

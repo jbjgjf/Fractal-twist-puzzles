@@ -1,0 +1,146 @@
+{
+ "system": "inner-square",
+ "level": 5,
+ "length": 3,
+ "seeds": 1,
+ "seconds": 365,
+ "status": "Level 5 · inner-square · scramble length 3 · seeds 1–1 · scrambles from the level5-inner-square-certified generator set · 1/1 solvers · measured 12/12/2026, 3:09:19 PM with a 1800 s phase limit Level 5 (3.2M cells): each solver first builds its move group, signature basis and certified tools, solves one extra cold-start problem, then every ranked problem; each solve takes minutes. Start with one seed and a short scramble. Only one complete solver exists here, so the plot has a single series.",
+ "frozenSamples": 0,
+ "exceptions": [],
+ "ranking": "Overall ranking\n\nDepends on the weight per move (0.001 s/move) and on N (1). Times are on this device; memory is read with no available API.\n\nRank\tSolver\tSuccess\tCost / problem\tCold first total\tPreparation\tPrepared solve (median)\tMoves (median)\tSearch per solve (median)\tMemory peak\n1\tlevel5-inner-square-certified\t1/1 (100%)\t45.3 min\n20.2 s + 106 s + 43.2 min\nMean cost over its 1 solved problem(s).\n\t234 s\t20.2 s\nprepare() hook\n\t106 s\t2,594,072\t2.09K searches · 396.93K states · 24.39M candidates\tnot available\nlevel5-inner-square-certified — phases and trials",
+ "report": {
+  "version": 1,
+  "spec": {
+   "moveSystem": "inner-square",
+   "level": 5,
+   "algorithmIds": [
+    "level5-inner-square-certified"
+   ],
+   "scrambleAlgorithmId": "level5-inner-square-certified",
+   "seeds": [
+    1
+   ],
+   "coldSeed": 2,
+   "length": 3,
+   "runOrder": [
+    "level5-inner-square-certified"
+   ]
+  },
+  "limits": {
+   "timeLimitMs": 1800000,
+   "memoryLimitMb": null
+  },
+  "environment": {
+   "runtime": "browser",
+   "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+   "hardwareConcurrency": 10,
+   "crossOriginIsolated": false,
+   "memoryLimitEnforcement": "checked-after-phase",
+   "memoryApi": "none"
+  },
+  "inputs": [
+   {
+    "seed": 1,
+    "fingerprintHash": "04d3901d0be148:12",
+    "displaced": 40962,
+    "ranked": true
+   },
+   {
+    "seed": 2,
+    "fingerprintHash": "180a8983bde699:12",
+    "displaced": 73297,
+    "ranked": false
+   }
+  ],
+  "scrambleMs": 20679.79999923706,
+  "solverOrder": [
+   "level5-inner-square-certified"
+  ],
+  "evaluations": [
+   {
+    "algorithmId": "level5-inner-square-certified",
+    "goal": "exact",
+    "workerStartMs": {
+     "status": "measured",
+     "value": 68.79999923706055
+    },
+    "setupMs": {
+     "status": "measured",
+     "value": 26.399999618530273
+    },
+    "preparation": {
+     "status": "solved",
+     "ms": 20238.5,
+     "method": "hook",
+     "scope": "prepare(): Level 5 catalog, group, orbits, signature basis and tools (the compact model shares this group, so its build is charged here).",
+     "search": {
+      "status": "measured",
+      "value": {
+       "searches": 0,
+       "statesExamined": 0,
+       "candidateEvaluations": 0
+      }
+     },
+     "notes": ""
+    },
+    "coldTotalMs": {
+     "status": "measured",
+     "value": 234242.79999923706
+    },
+    "trials": [
+     {
+      "seed": 2,
+      "kind": "cold",
+      "status": "solved",
+      "solveMs": 213940.6999988556,
+      "moveCount": 2880585,
+      "notes": "",
+      "search": {
+       "status": "measured",
+       "value": {
+        "searches": 9375,
+        "statesExamined": 7287921,
+        "candidateEvaluations": 853631139
+       }
+      },
+      "memoryAfter": {
+       "status": "unavailable",
+       "reason": "This worker has no memory API (a whole-worker measurement needs cross-origin isolation)."
+      },
+      "afterRestart": false
+     },
+     {
+      "seed": 1,
+      "kind": "prepared",
+      "status": "solved",
+      "solveMs": 105600.5,
+      "moveCount": 2594072,
+      "notes": "",
+      "search": {
+       "status": "measured",
+       "value": {
+        "searches": 2094,
+        "statesExamined": 396930,
+        "candidateEvaluations": 24386655
+       }
+      },
+      "memoryAfter": {
+       "status": "unavailable",
+       "reason": "This worker has no memory API (a whole-worker measurement needs cross-origin isolation)."
+      },
+      "afterRestart": false
+     }
+    ],
+    "memoryPeak": {
+     "status": "unavailable",
+     "reason": "This worker has no memory API (a whole-worker measurement needs cross-origin isolation)."
+    },
+    "restarts": [],
+    "inputsVerified": true
+   }
+  ],
+  "startedAt": "2026-12-12T06:03:18.555Z",
+  "finishedAt": "2026-12-12T06:09:19.369Z",
+  "cancelled": false
+ }
+}
